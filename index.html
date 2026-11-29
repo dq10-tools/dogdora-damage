@@ -3774,6 +3774,10 @@ function setMenu(open){
 // 特技・わざのタブ：ダメージの数字が画面の上に流れたら、上に小さくまとめて固定して出す（設定はその下でスクロール）
 function stickyRefresh(){
   const bar = $('stickySum'); if (!bar) return;
+  // スマホ：上に固定した職業タブの下の端にぴったり付ける（タブの高さは端末で変わるので測る）
+  { const rail = $('jobRail'), sm = innerWidth <= 600 && rail && !rail.hidden && getComputedStyle(rail).position==='fixed';
+    const want = sm ? Math.round(rail.getBoundingClientRect().bottom) + 'px' : '';
+    if (document.documentElement.style.getPropertyValue('--stickytop')!==want){ if (want) document.documentElement.style.setProperty('--stickytop', want); else document.documentElement.style.removeProperty('--stickytop'); } }
   const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stickytop')) || 52;
   // 数字が上に流れて、まだ設定が画面に残っている枠（ルカニ・特技・わざのうち該当するもの）
   const panel = [...document.querySelectorAll(`main[data-page="${curPage}"] .panel`)].find(p=>{ if (p.hidden || !p.offsetParent) return false;
