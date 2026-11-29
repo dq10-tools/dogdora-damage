@@ -260,7 +260,7 @@ footer{margin:20px 0 18px}
   <div class="box">
     <label class="fights"><span class="fl">魔因細胞1こ</span><input type="number" id="payPrice" min="0" step="1" inputmode="numeric"><span>Gで計算</span></label>
     <div id="payOut"></div>
-    <p class="hint">今回1人が使った魔因細胞の代金を、輝晶核と輝晶のかけら（99こ＝核1こ）で払うといくつになるかを出します。<br>核の値段は上の「輝晶核」の値段を使い、かけらの数は四捨五入です。</p>
+    <p class="hint">今回1人が使った魔因細胞の代金を、輝晶核と輝晶のかけら（99こ＝核1こ）で払うといくつになるかを出します。<br>核の値段は上の「輝晶核」の値段を使い、かけらの数は小数第1位まで出します。</p>
   </div>
 </main>
 <footer class="wrap">ドラゴンクエストⅩの非公式ツールです。ゲームの会社とは関係ありません。</footer>
@@ -417,12 +417,12 @@ function corePay(F){
   if (!F){ el.innerHTML = '<p class="empty">持ち寄り結果を入れると、ここに出ます。</p>'; return; }
   if (!pp || !kp){ el.innerHTML = '<p class="empty">細胞1この値段と、上の輝晶核の値段を入れると出ます。</p>'; return; }
   const cells = F * 30 / 4, cost = cells * pp, per = kp / 99;
-  let n = Math.floor(cost / kp), k = Math.round((cost - n * kp) / per);
+  let n = Math.floor(cost / kp), k = Math.round((cost - n * kp) / per * 10) / 10;   // かけらは小数第1位まで
   if (k >= 99){ n++; k -= 99; }
   el.innerHTML = `<div class="big">
     <div class="card"><h3>出した細胞</h3><div class="v">${fmt(cells)}<small>こ</small></div></div>
     <div class="card"><h3>その代金</h3><div class="v">${fmt(cost)}<small>G</small></div></div>
-    <div class="card pay"><h3>核払いだと</h3><div class="v"><span>核 ${n}<small>こ</small></span>＋<span>かけら ${k}<small>こ</small></span></div></div>
+    <div class="card pay"><h3>核払いだと</h3><div class="v"><span>核 ${n}<small>こ</small></span>＋<span>かけら ${k.toFixed(1)}<small>こ</small></span></div></div>
   </div>`;
 }
 
