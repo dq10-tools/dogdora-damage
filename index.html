@@ -619,22 +619,41 @@ body{padding-left:var(--railw)}
   .tstbl{width:100%}
   .tstbl thead{display:none}
   .tstbl .tsmem td{padding:14px 0 4px}
-  .tstbl tbody.tsgrp>tr:not(.tsmem),.tstbl tfoot tr{display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:4px 12px;padding:8px 0 8px 10px;border-bottom:1px solid var(--line)}
+  .tstbl tbody.tsgrp>tr:not(.tsmem),.tstbl tfoot tr{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:2px 10px;padding:8px 6px 8px 10px;border-bottom:1px solid var(--line)}
   .tstbl tbody.tsgrp>tr:not(.tsmem){border-left:3px solid color-mix(in srgb,var(--mc) 40%,transparent)}
   .tstbl tbody.tsgrp>tr:not(.tsmem)>td:first-child{padding-left:0;border-left:0}
   .tstbl tr>td{padding:0;border:0}
   .tstbl tr>td:first-child{grid-column:1/-1;grid-row:1}
-  .tstbl tr>td:nth-child(3){grid-column:2;grid-row:2}
-  .tstbl tr>td:nth-child(4){grid-column:3;grid-row:2}
+  .tstbl tr>td:nth-child(3){grid-column:1;grid-row:2}
+  .tstbl tr>td:nth-child(4){grid-column:2;grid-row:2}
   .tstbl tr>td:nth-child(2){grid-column:1/-1;grid-row:3;margin-top:4px}
   .tstbl tr>td[colspan]{grid-row:2}
   .tstbl tr>td:nth-child(2):empty{display:none}
-  .tstbl td.tot{text-align:right;font-size:17px;white-space:nowrap}
-  .tstbl td.tot:nth-child(3)::before{content:'最小〜最大';display:block;font-size:10px;font-weight:400;color:var(--sub)}
-  .tstbl td.tot:nth-child(4)::before{content:'平均';display:block;font-size:10px;font-weight:400;color:var(--sub)}
+  .tstbl td.tot{text-align:left;font-size:16px;white-space:nowrap;padding-left:.6em}
+  .tstbl td.tot .nw{white-space:nowrap}
+  .tstbl td.tot:nth-child(3)::before{content:'最小〜最大';display:block;font-size:10.5px;font-weight:400;color:var(--sub);margin-left:-.6em}
+  .tstbl td.tot:nth-child(4)::before{content:'平均';display:block;font-size:10.5px;font-weight:400;color:var(--sub);margin-left:-.6em}
+  .tstbl .akbf{grid-template-columns:repeat(7,minmax(0,max-content));gap:3px}
+  .tstbl .bdg.ico svg{width:22px;height:22px}
+  /* ルカニの結果の表・特技の一覧：枠に収める */
+  .lkrestbl{font-size:11px}
+  .lkrestbl th,.lkrestbl td{padding:3px 4px}
+  .lkrestbl thead th{white-space:normal;font-size:10.5px}
+  .lkrestbl td{font-size:13px}
+  .lkrestbl td b{font-size:17px}
+  #akOverview .res{font-size:12px}
+  #akOverview .res th,#akOverview .res td{padding:4px 3px}
+  #akOverview .res th{white-space:normal;font-size:10.5px}
+  #akOverview .res tr>:nth-child(2){display:none}   /* 回数は特技名の下の説明にもあるので、スマホでは省く */
+  #akOverview .res td{word-break:keep-all}
+  /* 数式：小さめの文字で、区切りのよいところで改行 */
+  .formula .fsym,.formula .fval{font-size:12.5px;line-height:2}
+  .formula .chip{white-space:nowrap}
+  .formula .fopt{display:block}
+  .formula .bd{font-size:11.5px}
   .tstbl .mvn{white-space:normal;font-weight:700;align-self:center}
   .tstbl tfoot td,.tstbl .tssub td{border-top:0}
-  .tstbl .akbf{grid-template-columns:repeat(7,max-content)}
+  
   :root{--stickytop:96px}
   .stepnav button{padding:3px 7px;border-radius:9px}
   .stepnav button span{display:none}
@@ -2076,9 +2095,9 @@ function lukaniHTML(){
   const cap = (succ+1)*res*2 > 1 ? '<div class="fn">100%をこえるときは100%</div>' : '';
   // ① 付与率
   const f1 = `<div class="formula lkf1${hits>1?"":" wide"}"><div class="fl"><span class="fno">1</span>付与率（発動したときに入る確率）${cite('succUp,rika,shishi,dicTaisei')}</div>
-    <div class="fsym">(1＋${chip('成功率アップ',0)})×${chip('耐性の倍率',1)}　（魔導の書あり：×${chip('魔導の書',2)}）</div>
-    <div class="fval">なし：(1+${chip(pv(succ*100),0)})×${chip(res,1)} = ${sc(pc(a.s))}</div>
-    <div class="fval">あり：(1+${chip(pv(succ*100),0)})×${chip(res,1)}×${chip(2,2)} = ${sc(pc(b.s))}</div>
+    <div class="fsym"><span class="nw">(1＋${chip('成功率アップ',0)})×${chip('耐性の倍率',1)}</span>　<span class="fopt">（魔導の書あり：×${chip('魔導の書',2)}）</span></div>
+    <div class="fval">なし：<span class="nw">(1+${chip(pv(succ*100),0)})×${chip(res,1)}</span> <span class="nw">= ${sc(pc(a.s))}</span></div>
+    <div class="fval">あり：<span class="nw">(1+${chip(pv(succ*100),0)})×${chip(res,1)}×${chip(2,2)}</span> <span class="nw">= ${sc(pc(b.s))}</span></div>
     <div class="bd">耐性の倍率：${r[4]}（IKE ${r[1]}・大辞典 ${r[2]}）${num('lkSucc') ? '' : '　成功率アップなし'}</div>${cap}</div>`;
   // ② 1撃で入る：枠ごとの発動率 × 付与率 が1つも当たらない確率を1から引く
   const term = (f, k, s) => `(1−${chip(pc(f.p),k+3)}×${sc(pc(s))})`;
