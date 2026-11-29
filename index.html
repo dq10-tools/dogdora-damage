@@ -481,7 +481,7 @@ section:not(.folded) #lkSum{display:none}
 .lkrestbl{border-collapse:collapse;width:100%;max-width:560px;font-size:12px}
 .lkrestbl th,.lkrestbl td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right;vertical-align:bottom}
 .lkrestbl thead th{font-weight:700;color:var(--sub);font-size:11.5px;line-height:1.3;white-space:nowrap}
-.lkrestbl thead th small{white-space:normal}
+.lkrestbl thead th small{white-space:nowrap}
 .lkrestbl thead th small,.lkrestbl tbody th small{display:block;font-weight:400;font-size:10.5px}
 .lkrestbl tbody th{text-align:left;font-weight:700;white-space:nowrap}
 .lkrestbl td{font-size:16px;font-variant-numeric:tabular-nums;color:var(--sub)}
@@ -2105,7 +2105,7 @@ function lukaniHTML(){
   const pc = x => (x*100).toFixed(1) + '%', pv = v => +v.toFixed(2) + '%';
   const chip = (t, i) => `<span class="chip c${i%6}">${t}</span>`, sc = t => `<span class="chip cs">${t}</span>`;
   const row = (title, c) => `<tr><th>${title}</th><td><b>${pc(c.atk)}</b></td>${hits>1 ? `<td><b>${pc(c.hit)}</b></td>` : ''}<td>${pc(c.s)}</td></tr>`;
-  const tbl = `<table class="lkrestbl"><thead><tr><th></th><th>通常攻撃1回<small>${hits>1 ? '（2撃とも判定）' : '（1撃目だけ判定）'}</small></th>${hits>1 ? '<th>1撃</th>' : ''}<th>付与率<small>（発動したとき）</small></th></tr></thead><tbody>${row('魔導の書なし', a)}${row('魔導の書あり<small>（かかりやすさ2倍）</small>', b)}</tbody></table>`;
+  const tbl = `<table class="lkrestbl"><thead><tr><th></th><th>通常攻撃1回<small>${hits>1 ? '2撃とも判定' : '1撃目だけ判定'}</small></th>${hits>1 ? '<th>1撃</th>' : ''}<th>付与率<small>発動したとき</small></th></tr></thead><tbody>${row('魔導の書なし', a)}${row('魔導の書あり<small>（かかりやすさ2倍）</small>', b)}</tbody></table>`;
   const r = LK_RES.find(x=>x[0]===String(S.lkRes)) || LK_RES[4];
   const cap = (succ+1)*res*2 > 1 ? '<div class="fn">100%をこえるときは100%</div>' : '';
   // ① 付与率
