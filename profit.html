@@ -94,7 +94,9 @@ textarea{min-height:110px;resize:vertical;line-height:1.7;font-variant-numeric:t
 .pfcost{margin:0 0 8px;font-size:14px}
 .pfcost b{font-variant-numeric:tabular-nums}
 @media (max-width:600px){.pf{font-size:13px}.pf th,.pf td{padding:6px 4px}.pf td.p{font-size:15px}}
-.conv{font-size:11.5px;color:var(--sub);min-height:1.4em;word-break:keep-all}
+.conv{font-size:11.5px;color:var(--sub);min-height:1.4em;word-break:keep-all;line-height:1.35}
+.conv span,.conv b{white-space:nowrap}
+.conv b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .chk{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:12.5px;word-break:auto-phrase}
 .chk input{width:16px;height:16px;accent-color:var(--accent);flex:none}
 .manchk{margin-top:8px}
@@ -117,7 +119,21 @@ textarea{min-height:110px;resize:vertical;line-height:1.7;font-variant-numeric:t
 #out .card.profit{grid-column:span 2}
 #out .big{grid-template-columns:repeat(4,minmax(0,1fr))}
 #payOut .big{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:600px){#perFight .pf{font-size:11.5px}#perFight .pf th,#perFight .pf td{padding:4px 1px}#perFight .pf td.p{font-size:12px;letter-spacing:-.02em}#perFight .pf .ev{padding-left:4px}.pf tbody th{line-height:1.3}
+@media (max-width:600px){.prices .u{display:none}
+.prices input[type=number]{padding:4px 6px}
+#perFight .pf thead{display:none}
+#perFight .pf,#perFight .pf tbody{display:block}
+#perFight .pf tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+#perFight .pf tbody th{grid-column:1/-1;text-align:left;padding:0;border:0;font-size:13px}
+#perFight .pf tbody th br{display:none}
+#perFight .pf td{display:block;text-align:right;border:0;padding:0;font-size:15px}
+#perFight .pf td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:400;color:var(--sub);letter-spacing:0}
+#perFight .pf td.ev{border:0;padding:0}
+#perFight .pf td.ev::before{color:var(--gold);font-weight:700}
+#out .profit .pt th{padding:6px 8px 6px 0}
+#out .profit .pt td{font-size:17px;padding:6px 0}
+#out .card.profit{padding:8px 12px}
+#payOut .card .v{font-size:15px}.pf tbody th{line-height:1.3}
 #out .big{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .profit .pt th{font-size:12px;padding:1px 0}
 .profit .pt td{font-size:16px;padding:1px 0}
@@ -134,6 +150,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.7;font-variant-numeric:t
 .bzline input{width:8em;flex:none}
 .bznote{flex-basis:100%;font-size:11px}
 .bzline b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.u{font-style:normal}
 .empty{color:var(--sub);font-size:14px}
 footer{margin:32px 0 28px;font-size:12px;color:var(--sub)}
 @media (max-width:600px){
@@ -195,9 +212,9 @@ footer{margin:20px 0 18px}
 
   <h2>値段（G）</h2>
   <div class="box prices">
-    <label class="f"><span>魔因細胞</span><span class="in"><input type="number" id="cellPrice" min="0" step="1" inputmode="numeric">G</span><span class="conv" id="cellConv"></span></label>
-    <label class="f"><span>魔因細胞のかけら</span><span class="in"><input type="number" id="fragPrice" min="0" step="1" inputmode="numeric">G</span><span class="conv" id="fragConv"></span></label>
-    <label class="f"><span>輝晶核</span><span class="in"><input type="number" id="corePrice" min="0" step="1" inputmode="numeric">G</span><span class="conv" id="coreConv"></span></label>
+    <label class="f"><span>魔因細胞</span><span class="in"><input type="number" id="cellPrice" min="0" step="1" inputmode="numeric"><i class="u">G</i></span><span class="conv" id="cellConv"></span></label>
+    <label class="f"><span>魔因細胞のかけら</span><span class="in"><input type="number" id="fragPrice" min="0" step="1" inputmode="numeric"><i class="u">G</i></span><span class="conv" id="fragConv"></span></label>
+    <label class="f"><span>輝晶核</span><span class="in"><input type="number" id="corePrice" min="0" step="1" inputmode="numeric"><i class="u">G</i></span><span class="conv" id="coreConv"></span></label>
     <label class="chk"><input type="checkbox" id="bazaar"> 輝晶核はモーモンバザーで売る（手数料なし。外すと旅人バザーの手取りで計算）</label>
     <div class="bzline"><span>旅人バザーの手取り</span><input type="number" id="bzPrice" min="0" step="1" inputmode="numeric" placeholder="売る値段">G<b id="bzOut"></b><small class="bznote">手数料＝5%＋10G（5%の端数は切り捨てとした仮の計算）</small></div>
   </div>
@@ -283,18 +300,18 @@ function perFight(){
   const sg = v => (v < 0 ? '−' : v > 0 ? '+' : '') + fmt(Math.abs(v));
   const O = OUTS(kp);
   el.innerHTML = `<div class="pfwrap"><table class="pf"><thead><tr><th></th>${O.map(([n,v])=>`<th>${n}</th>`).join('')}<th class="ev">期待値</th></tr></thead><tbody>${
-    C.map(([n,k,f])=>`<tr><th>${n.replace('のかけら','の<br>かけら')}</th>${O.map(([,v])=>{ const p = v - k; return `<td class="p ${p<0?'minus':p>0?'plus':''}">${sg(p)}</td>`; }).join('')}${(()=>{ const e = O.reduce((t,[,v],i)=>t + RATE[i]*v, 0) - k; return `<td class="p ev ${e<0?'minus':e>0?'plus':''}">${sg(e)}</td>`; })()}</tr>`).join('')
+    C.map(([n,k,f])=>`<tr><th>${n.replace('のかけら','の<br>かけら')}</th>${O.map(([on,v])=>{ const p = v - k; return `<td class="p ${p<0?'minus':p>0?'plus':''}" data-l="${on}">${sg(p)}</td>`; }).join('')}${(()=>{ const e = O.reduce((t,[,v],i)=>t + RATE[i]*v, 0) - k; return `<td class="p ev ${e<0?'minus':e>0?'plus':''}" data-l="期待値">${sg(e)}</td>`; })()}</tr>`).join('')
   }</tbody></table></div>`;
 }
 function render(){
   // 魔因細胞1こ＝かけら20こ。入れた値段から、もう一方の1こあたりを出す
   const cp = +st.cellPrice || 0, fp = +st.fragPrice || 0, f1 = v => (Math.round(v*10)/10).toLocaleString('ja-JP');
-  $('cellConv').textContent = cp ? `かけら1こあたり ${f1(cp/20)}G` : '';
+  $('cellConv').innerHTML = cp ? `<span>かけら1こあたり</span> <b>${f1(cp/20)}G</b>` : '';
   const kp0 = +st.corePrice || 0;
-  $('coreConv').textContent = kp0 ? `旅人バザーで売ると手取り ${fmt(bzNet(kp0))}G` : '';
+  $('coreConv').innerHTML = kp0 ? `<span>旅人バザー手取り</span> <b>${fmt(bzNet(kp0))}G</b>` : '';
   const bp = +st.bzPrice || 0;
   $('bzOut').textContent = bp ? `→ ${fmt(bzNet(bp))}G（手数料 −${fmt(bp - bzNet(bp))}G）` : '';
-  $('fragConv').textContent = fp ? `細胞1こあたり ${fmt(fp*20)}G` : '';
+  $('fragConv').innerHTML = fp ? `<span>細胞1こあたり</span> <b>${fmt(fp*20)}G</b>` : '';
   perFight();
   const lines = [parseLine(st.results.split(/\r?\n/)[0] || '')].filter(Boolean);
   const ul = $('lines'); ul.innerHTML = '';
