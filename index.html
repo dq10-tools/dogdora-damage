@@ -93,6 +93,10 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex:none
 .rowbr{grid-column:1/-1;height:0}
 .equip{grid-column:1/-1;min-width:0}
 .eqtop{margin-bottom:6px;max-width:420px}
+.eqcopy{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:8px;font-size:12.5px}
+.eqcopy select{font-size:12.5px;width:auto}
+.eqcopy small{color:var(--sub);font-size:11px}
+
 .eqwrap{overflow-x:auto;container-type:inline-size}
 .eqtbl{width:100%;border-collapse:collapse;font-size:12px}
 .eqtbl th,.eqtbl td{border:1px solid var(--line);padding:3px 5px;vertical-align:top}
@@ -204,7 +208,7 @@ main[data-page="def"] .alrow.kisho{display:none}
 .pagettl:has(.foldbtn){cursor:pointer}
 .foldsum{display:none}
 section.folded .foldsum{display:block}
-section.folded .setcols,section.folded #memNote,section.folded #settingsLk,section.folded #jobNote,section.folded #panels{display:none}
+section.folded .setcols,section.folded #memNote,section.folded #lkResPanel,section.folded #jobNote,section.folded #panels{display:none}
 section.folded .totbox{margin-top:0}
 .lksum{font-size:14px;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline}
 .lksum b{font-size:20px;font-variant-numeric:tabular-nums}
@@ -216,12 +220,20 @@ section.folded .totbox{margin-top:0}
 .totbox>h3{font-size:14px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .totbox>h3 small{font-weight:400;font-size:11px;color:var(--sub)}
 .totgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(108px,calc(50% - 4px)),1fr));gap:8px}
+#atkTotal .totgrid{grid-template-columns:repeat(auto-fill,minmax(min(190px,calc(50% - 4px)),1fr));gap:10px 18px;align-items:start}
 .totcard{padding:2px 4px}
 .totcard h4{font-size:12px;margin:0 0 2px;color:var(--sub);font-weight:700;line-height:1.35}
 .totbig{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
 .totbig small{font-size:11px;font-weight:400;color:var(--sub);margin-left:2px}
 .totcard.zero .totbig{color:var(--sub);font-weight:400}
 .totdet{font-size:11px;color:var(--sub);line-height:1.4;margin-top:2px;word-break:keep-all}
+.totbig .totbk{display:inline-block;font-size:12px;margin-left:10px;color:var(--sub);font-weight:400}
+.totbig .totbk b{font-size:16px;color:var(--ink);font-weight:700}
+.totuse{font-size:11px;color:var(--sub);line-height:1.35;margin:1px 0 3px;word-break:keep-all}
+.totlist{list-style:none;margin:2px 0 0;padding:0;font-size:11px;color:var(--sub)}
+.totlist li{display:flex;justify-content:space-between;gap:6px;border-top:1px dotted var(--line);padding:1px 0}
+.totlist li span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.totlist li b{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .secpair{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
 .secpair>.sbox{flex:1 1 250px;min-width:0}
 .secpair>.sbox:first-child{flex-basis:300px}
@@ -240,6 +252,15 @@ section.folded .totbox{margin-top:0}
 .stickysum .si span{display:flex;flex-direction:column;min-width:0}
 .stickysum .si small{font-size:10px;line-height:1.3;color:var(--sub)}
 .stickysum .si b{font-size:17px;line-height:1.15;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+/* パソコン：左端まで広げ、名前と数字を中央に横並び・大きめに */
+@media (min-width:601px){
+  .stickysum{left:0;display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 32px;padding:9px 20px 10px}
+  .stickysum .sn{font-size:16px;margin:0}
+  .stickysum .si{gap:4px 32px}
+  .stickysum .si small{font-size:12px}
+  .stickysum .si b{font-size:24px}
+}
+.stickysum[hidden]{display:none}
 .stepnav{display:flex;gap:4px;margin-left:auto;flex:none}
 .stepnav button{font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:baseline;gap:4px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);white-space:nowrap}
 .stepnav button{align-items:center}
@@ -305,6 +326,7 @@ main[data-page] .pno{color:var(--tc)}
 .tsmv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:12px}
 .tsm{border:1px solid var(--line);border-left:4px solid var(--mc);border-radius:10px;background:var(--panel);padding:7px 10px;display:grid;gap:5px;align-content:start}
 .tsm b{font-size:13px;color:var(--mc)}
+.eqtbl tr[hidden]{display:none}
 .tsm b small{color:var(--sub);font-weight:400;font-size:11px;margin-left:6px}
 .tsm select{width:100%}
 .tsgs{display:flex;flex-wrap:wrap;gap:4px 16px}
@@ -319,6 +341,11 @@ main[data-page] .pno{color:var(--tc)}
 .tsng{color:#c0392b}
 .tstbl .tsten{display:inline;margin-left:4px;color:var(--sub)}
 .tstbl .tsmem td{font-size:16px;font-weight:800;color:var(--mc);padding-top:14px;border-bottom:2px solid var(--mc)}
+.tstbl .tsmchk{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tstbl .tskisho{display:inline-flex;align-items:center;gap:6px;margin-left:14px;font-size:12px;font-weight:400;color:var(--sub);flex-wrap:wrap}
+.tstbl .tskisho select{font-size:12px;padding:2px 4px}
+.tstbl .tsmchk input{accent-color:var(--mc);width:18px;height:18px;margin:0}
+.tstbl .tsoff .tsmchk{color:var(--sub)}
 .tstbl .tsmem small{font-size:12px;font-weight:400;color:var(--sub);margin-left:10px}
 .tstbl tbody.tsgrp>tr:not(.tsmem)>td:first-child{padding-left:1.6em;border-left:3px solid color-mix(in srgb,var(--mc) 40%,transparent)}
 .tstbl .mvn{font-size:13px;white-space:nowrap}
@@ -442,6 +469,8 @@ main .field input[type=number]{width:7.5em;max-width:100%;align-self:flex-start}
 .lkrtbl th{background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:11px}
 .lkrtbl tr.cur td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .lkpanel{border-radius:14px}
+section:not(.folded) #lkSum{display:none}
+.lkres>.stats{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 #settingsLk{display:block;padding:0}
 #settingsLk>.sbox{container-type:inline-size;background:var(--panel);border-color:color-mix(in srgb,var(--ink) 14%,var(--line));border-radius:12px;padding:12px 14px}
 #settingsLk>.sbox>h3{font-size:14px;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)}
@@ -526,7 +555,25 @@ main .field input[type=number]{width:7.5em;max-width:100%;align-self:flex-start}
 .akbd{font-family:inherit;font-size:12px;color:var(--sub);line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
 #akOverview .tot{font-weight:800}
 .statnote{font-size:15px;font-weight:700}
+.fnlist{margin:4px 0 6px;padding-left:1.2em}
+.statnote .sub{font-size:11.5px;font-weight:400;color:var(--sub);margin-top:4px}
+.pupsum{font-size:15px;font-weight:700;margin-bottom:4px}
+.pupsum b{font-size:18px}
+.pupcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px}
+.puph{font-size:13px;font-weight:700}
+.puph small{display:block;font-size:11px;font-weight:400;color:var(--sub)}
+.pupcols .statlist{grid-template-columns:1fr}
+.fnlist li{margin:2px 0}
 .statnote small{display:block;font-size:11px;font-weight:400;color:var(--sub)}
+.statlist{list-style:none;margin:4px 0 2px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px 14px;font-size:11.5px;font-weight:400;color:var(--sub)}
+.statlist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:1px 0}
+.statlist li span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.outnum{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-left:4px}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 18px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.bdgh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:2px}
+.bdgh b{font-size:14px;font-variant-numeric:tabular-nums}
+.bdgs .statlist{grid-template-columns:1fr;margin:0}
+.statlist li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lkeq{margin:10px 0}
 .lkeqh{margin:0 0 4px;font-size:13px}
 .lkeqh small{display:block;font-weight:400;font-size:11px;color:var(--sub)}
@@ -675,11 +722,15 @@ body{padding-left:var(--railw)}
 </section>
 
 <section class="page2 calc" aria-labelledby="h_atklk">
-  <h2 class="pagettl" id="h_atklk"><span class="pno"><i>STEP</i><b>02</b></span>ルカニ<button type="button" class="foldbtn" data-fold="atklk" aria-expanded="true" aria-label="ルカニをたたむ"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><small>攻撃時ルカニがドグドラに入る確率。STEP 01の設定で選んでいる人の装備で計算します</small></h2>
+  <h2 class="pagettl" id="h_atklk"><span class="pno"><i>STEP</i><b>02</b></span>ルカニ<button type="button" class="foldbtn" data-fold="atklk" aria-expanded="true" aria-label="ルカニをたたむ"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><small>攻撃時ルカニがドグドラに入る確率。STEP 01の設定で選んでいる職業の装備で計算します</small></h2>
   <div class="panelbox lkpanel" id="lkPanel">
     <p class="memnote" id="lkWho"></p>
     <div class="foldsum lksum" id="lkSum"></div>
-    <div class="sgrid" id="settingsLk"></div>
+    <div class="panel lkres" id="lkResPanel">
+      <div class="phead"><h2>攻撃時ルカニが入る確率</h2><span class="meta" id="lkResMeta"></span></div>
+      <div class="stats" id="lkStats"></div>
+      <div class="sgrid" id="settingsLk"></div>
+    </div>
   </div>
 </section>
 
@@ -696,14 +747,14 @@ body{padding-left:var(--railw)}
   <div class="tabs" role="tablist" id="akTabs"></div>
   <div class="panelbox" id="akPanels"></div>
   <h3 class="aksec"><span class="secno"><b>02</b></span><span>4人の合計</span></h3>
-  <p class="memnote">4人がチェックした特技をそれぞれ1回ずつ使ったときの合計です。装備・宝珠は各人のSTEP 01の設定を使います。バフ・デバフとテンションはセクション01とは別に選びます</p>
+  <p class="memnote">4人がチェックした特技をそれぞれ1回ずつ使ったときの合計です。装備・宝珠は各職業のSTEP 01の設定を使います。バフ・デバフとテンションはセクション01とは別に選びます</p>
   <h4 class="tsh">使う特技</h4>
   <div class="tsmv" id="tsMoves"></div>
   <div class="buffbox">
     <h3>全員にかかるバフ・デバフ<small>押すとオン／オフ</small></h3>
     <div class="bufflist" id="tsBuffs"></div>
   </div>
-  <h4 class="tsh">特技ごとのバフ・デバフと合計<small>アイコンを押すとその人の特技だけ切り替わります。●は全員の設定と違うもの</small></h4>
+  <h4 class="tsh">特技ごとのバフ・デバフと合計<small>アイコンを押すとその職業の特技だけ切り替わります。●は全員の設定と違うもの</small></h4>
   <div id="tsTable"></div>
 </section>
 
@@ -1088,6 +1139,19 @@ const ACC_ATK = {
 // [id, 種類, 名前, Lv, ステータス, 基礎効果]
 const WEP_CATS = ['ツメ','片手剣','弓'];
 const WEAPONS = [
+  // ムチ（Lv100以上・IKEドラクエ10攻略の武器検索）。まもの使いの持ち替え用（パペットマン召喚のきようさ・おしゃれさ）
+  ["wm01","ムチ","金剛のムチ",100,{"atk": 146, "hp": 8, "share": 15, "dex": 50, "wt": 14},["闇属性攻撃", "行動時5%でバイキルト"]],
+  ["wm02","ムチ","魔石球のムチ",105,{"atk": 185, "share": 15, "matk": 55, "wt": 14},["行動時10%でチャージ時間-10秒"]],
+  ["wm03","ムチ","妖蛇のムチ",108,{"atk": 215, "share": 15, "matk": 60, "wt": 14},["状態異常系の成功率+10.0%", "コマンド間隔-0.5秒"]],
+  ["wm04","ムチ","クラッシュチェーン",110,{"atk": 235, "share": 15, "matk": 65, "wt": 14},["物質系にダメージ+15%", "行動時5%でバイシオンとスカラ"]],
+  ["wm05","ムチ","輝天のムチ",115,{"atk": 247, "share": 15, "matk": 70, "wt": 14},["会心率と暴走率+2%", "攻撃時4%でルカニ2段階"]],
+  ["wm06","ムチ","ローズソーン",118,{"atk": 257, "share": 15, "matk": 75, "wt": 14},["虫系にダメージ+15%", "鳥系にダメージ+15%"]],
+  ["wm07","ムチ","セーラスウィップ",120,{"atk": 266, "share": 15, "matk": 80, "wt": 14},["行動時5%でバイシオンとスカラ", "特技のダメージ+15"]],
+  ["wm08","ムチ","モアクラッシュ",125,{"atk": 274, "share": 15, "matk": 85, "wt": 14},["物質系にダメージ+15%", "行動時5%でバイシオンとスカラ"]],
+  ["wm09","ムチ","星喰いの毒蛇",128,{"atk": 282, "share": 15, "matk": 90, "wt": 14},["攻撃時15%で猛毒", "毒時にダメージ+30"]],
+  ["wm10","ムチ","グリンガムのムチ",130,{"atk": 290, "share": 15, "matk": 95, "wt": 14},["攻撃系の特技使用時 追加ダメージ+100", "攻撃系の特技の射程距離+1m"]],
+  ["wm11","ムチ","ミスティカルソーン",132,{"atk": 298, "share": 15, "matk": 100, "wt": 14},["植物系にダメージ+15%", "行動時5%でチャージ時間-10秒"]],
+  ["wm12","ムチ","メタリオンウィップ",135,{"atk": 306, "share": 15, "matk": 105, "wt": 14},["悶絶全方打ちのダメージ+500", "悶絶全方打ち使用時 スカラ2段階"]],
   ["w01","ツメ","断罪のジャマダハル",100,{"atk": 104, "share": 15, "spd": 28, "dex": 28, "wt": 14},["全ての攻撃ダメージ+3.0%"]],
   ["w02","ツメ","ルーンクラブクロー",105,{"atk": 111, "share": 15, "wt": 14},["かいしん率+3.0%", "会心＆暴走ダメージ+50"]],
   ["w03","ツメ","呪眼のツメ",108,{"atk": 119, "share": 15, "spd": 30, "dex": 30, "wt": 14},["攻撃時6%で呪い", "攻撃時10%でボミエ2段階"]],
@@ -1262,6 +1326,8 @@ const BELTS = {
 // 不思議のカード・レプリカード：違う効果を3種類まで。Lv10で攻撃力+15・守備力+25（同時に付く）。出典：IKE /ftou/fcard・/ftou/repcard
 const CARD_FX = {atk:15, def:25};
 const isCard = a => !!a && (a[2]==='不思議のカード' || a[2]==='レプリカード');
+// 2行目・3行目に選べる追加効果（IKE「不思議のカード」：最大HP・守備力・きようさ・すばやさ・おしゃれなどは Lv10 で+25）。同じ効果は2つ選べない
+const CARD_PICK = [['守備力+#','def'],['きようさ+#',''],['おしゃれさ+#',''],['すばやさ+#','']].map(([t,c])=>[t, CARD_FX.def, c, 0, '', '', 'Lv10', '追加効果']);
 // 断罪のゆびわ：能力・系統・属性から1つずつ。5段階目の値。出典：IKE /shinen/ring（/item/ の表は4段階目のままなので使わない）
 const DANZAI = [['攻撃力+#',6,'atk',0,'','能力'], ['守備力+#',20,'def',0,'','能力'],
   ['ドラゴン系にダメージ+#%',11,'',0,'','系統'],
@@ -1290,6 +1356,10 @@ const RE_ATK = /^攻撃力\+|こうげき力/, RE_DEF = /^守備力\+|しゅび�
 const RE_EL = /^[炎氷風雷土闇光](ダメージ|の攻撃ダメージ)/;
 const RE_TKDMG = /^(特技|呪文)のダメージ\+/;
 // そのアクセの [合成, 第一伝承, 第二伝承]。どれも [効果, 値, 計算に使う種類] の一覧
+// ハルファスの紋章・大紋章の合成・伝承は「こうげき力と（すばやさ／きようさ／しゅび力）」。
+// 2行目（いつもは守備力）を、しゅび力・きようさ・すばやさから選ぶプルダウンにする。値は行ごとに Max か手入力
+const isHalphas = slot => slot==='crest' && /^ハルファスの/.test((accOf(S.acc_crest)||[])[2]||'');
+const HALPHAS_PAIR = [['守備力+#','def','しゅび力'], ['きようさ+#','','きようさ'], ['すばやさ+#','','すばやさ']];
 function accSources(slot){
   const a = accOf(S['acc_'+slot]); if (!a) return null;
   return [ACC_COMP[a[2]]||[], ...(ACC_DEN[a[2]]||[[],[]]).map(L=>L.map(denParse).filter(Boolean).map(o=>o.slice(1)))];
@@ -1339,7 +1409,7 @@ function accRowBase(slot, n){
   const src = accSources(slot); if (!src) return [];
   if (slot==='heart2' && accOf(S.acc_heart2)[2]==='ガナサダイのこころ') return n===ONE_EL ? GANASA : [];
   if (slot==='fuda' && isCard(accOf(S.acc_fuda)))
-    return n===ONE_ATK ? [['攻撃力+#',CARD_FX.atk,'atk',0,'','','Lv10','追加効果']] : n===ONE_DEF ? [['守備力+#',CARD_FX.def,'def',0,'','','Lv10','追加効果']] : [];
+    return n===ONE_ATK ? [['攻撃力+#',CARD_FX.atk,'atk',0,'','','Lv10','追加効果']] : CARD_PICK;
   const make = (tpl, calc, hit) => {
     const [c,d1,d2] = src.map(L=>Math.max(0,...L.filter(hit).map(o=>o[1])));
     if (!(c+d1+d2)) return [];
@@ -1348,6 +1418,7 @@ function accRowBase(slot, n){
     return [[tpl, c*3+d1+d2, calc, 0, '', '', how, where]];
   };
   if (n===ONE_ATK) return make('攻撃力+#', 'atk', o=>RE_ATK.test(o[0]));
+  if (n===ONE_DEF && isHalphas(slot)) return HALPHAS_PAIR.flatMap(([tpl,calc,w])=>make(tpl, calc, o=>o[0].startsWith('こうげき力と'+w)).map(x=>[...x.slice(0,7), x[7]+`（こうげき力と${w}）`]));
   if (n===ONE_DEF) return make('守備力+#', 'def', o=>RE_DEF.test(o[0]));
   // 3行目：属性の効果。与ダメージのページでは「特技のダメージ+」「呪文のダメージ+」（マーシャルピアスなど）もここで選ぶ
   const els = new Map(src.flat().filter(o=>(RE_EL.test(o[0]) || (!defView() && RE_TKDMG.test(o[0]))) && alKeep(o)).map(o=>[o[0], o[2]||'']));
@@ -1355,7 +1426,7 @@ function accRowBase(slot, n){
 }
 function accRowList(slot, n){
   const L = accForView(accRowAll(slot, n));
-  return defView() && L.length>1 && n!==ONE_EL ? [...L].reverse() : L;   // 被ダメのページでは、切替は守備力が先（初期値）
+  return defView() && L.length>1 && n!==ONE_EL && !(isHalphas(slot) && n===ONE_DEF) ? [...L].reverse() : L;   // 被ダメのページでは、切替は守備力が先（初期値）
 }
 function accRowAll(slot, n){
   if (n===ONE_EL) return accRowBase(slot, n);
@@ -1365,6 +1436,7 @@ function accRowAll(slot, n){
 }
 // 片方（n）を v 以上にしたとき、もう片方に同時に付けられる最大
 function accRoom(slot, n, v){
+  if (isHalphas(slot)) return 999;   // こうげき力と○○は1つの効果で両方付く
   if (slot==='fuda' && isCard(accOf(S.acc_fuda))) return n===ONE_ATK ? CARD_FX.def : CARD_FX.atk;   // 別々の枠なので取り合わない
   const [c,d1,d2] = accSources(slot);
   let sums = [[0,0]];
@@ -1400,13 +1472,15 @@ function alList(slot){ if (oneDef(slot)) return oneRows(slot).flat();
 function alListAll(slot){
   if (ACC_ROWS.includes(slot)){ const a = accOf(S['acc_'+slot]); return a ? (ACC_COMP[a[2]]||[]) : []; }
   if (slot==='weapon'){ const w = wepOf(S.wepSel); return w ? REN.weapon.filter(o=>!o[4] || o[4]===w[1]) : []; }
+  if (slot==='bow'){ const w = wepOf(S.wepBow); return w ? REN.weapon.filter(o=>!o[4] || o[4]===w[1]) : []; }
+  if (slot==='whip'){ const w = wepOf(S.wepWhip); return w ? REN.weapon.filter(o=>!o[4] || o[4]===w[1]) : []; }
   if (slot==='shield') return (S.shieldSel!=='none' && !is2h()) ? REN.shield : [];
   const i = ['head','bodyU','bodyL','arm','foot'].indexOf(slot);
   return S['eqp_'+i]==='none' ? [] : REN[slot];
 }
 const alOpt = (slot, key) => alList(slot).find(o=>o[0]===key);
 const viewSig = () => defView() ? 'def:' : 'all:';
-const alSig = slot => viewSig() + (ACC_ROWS.includes(slot) ? S['acc_'+slot] : slot==='weapon' ? S.wepSel : slot==='shield' ? S.shieldSel+(is2h()?'2h':'') : S['eqp_'+['head','bodyU','bodyL','arm','foot'].indexOf(slot)]);
+const alSig = slot => viewSig() + (ACC_ROWS.includes(slot) ? S['acc_'+slot] : slot==='weapon' ? S.wepSel : slot==='bow' ? S.wepBow : slot==='whip' ? S.wepWhip : slot==='shield' ? S.shieldSel+(is2h()?'2h':'') : S['eqp_'+['head','bodyU','bodyL','arm','foot'].indexOf(slot)]);
 const fmtAl = (tpl, v) => tpl.replace('#', v);
 // 効果名だけ（数値を抜く）：守備力+# → 守備力、攻撃時#%でルカニ → 攻撃時ルカニ、炎ダメージ#%減 → 炎ダメージ減
 const alName = tpl => tpl.replace(/#%?で/, '').replace(/[+＋]#%?/, '').replace(/#%?/, '');
@@ -1434,7 +1508,7 @@ function refreshAl(){
       // 選べる伝承効果がなければ行ごと隠す
       document.querySelectorAll(`[data-denrow="${slot}_${k}"]`).forEach(r=>r.hidden = !L || !L.length); });
   });
-  EQ_ROWS.forEach(([slot])=>{
+  [...EQ_ROWS, ['bow'], ['whip']].forEach(([slot])=>{
     const sig = alSig(slot);
     document.querySelectorAll(`[data-albulk="${slot}"]`).forEach(sel=>{
       if (sel.dataset.sig !== sig){ sel.innerHTML = alOptsHTML(slot).replace(/<option value="">—<\/option>/, '<option value="">— まとめて選ぶ</option>'); sel.dataset.sig = sig; }
@@ -1483,7 +1557,7 @@ function refreshAl(){
         x.hidden = main.length>0 || (isHeart(slot) && E.length>0);
         // 被ダメ側では、合成・伝承に付かなくても「—」だけでよい（本体の値は装備名の横に出る）
         x.textContent = S['acc_'+slot]==='none' || isHeart(slot) || defView() ? '—' : '攻撃力・守備力はつかない'; });
-      document.querySelectorAll(`[data-elnote="${slot}"]`).forEach(x=>{ x.hidden = !E.length; x.textContent = !E.length ? '' : E[0][7]==='思念効果' ? '思念効果（1つ）' : E.every(o=>RE_EL.test(o[0])) ? `属性（${E[0][7]}）` : `ダメージの効果（${E[0][7]}）`; });
+      document.querySelectorAll(`[data-elnote="${slot}"]`).forEach(x=>{ x.hidden = !E.length; x.textContent = !E.length ? '' : E[0][7]==='思念効果' ? '思念効果（1つ）' : E[0][7]==='追加効果' ? '追加効果（3つ目）' : E.every(o=>RE_EL.test(o[0])) ? `属性（${E[0][7]}）` : `ダメージの効果（${E[0][7]}）`; });
     }
     // 選べる効果がなければ枠は出さずに「—」だけ（指・腰は別）
     if (!atkDefOnly(slot)){
@@ -1647,10 +1721,16 @@ const LK_RES = [['1','☆','★','1倍','1倍'],['0.75','◎','◎','0.75倍','0
 const CTRL = {
   akMode:{label:'攻撃力の入れ方', kind:'sel', def:'calc', opts:[['calc','内訳から計算する'],['direct','最終的な攻撃力を直接入れる']]},
   akDirect:{label:'最終的な攻撃力（この値をそのまま使います）', kind:'num', def:1200},
-  akJob:{label:'職業・レベル', kind:'sel', def:'auto', opts:[['auto','この人の職業（自動）'], ...JOBS.map(([id,n,lv])=>[id, `${n} Lv${lv}（ちから ${ATK_BASE[id]}）`]), ['manual','手入力']]},
+  akJob:{label:'職業・レベル', kind:'sel', def:'auto', opts:[['auto','選択中の職業（自動）'], ...JOBS.map(([id,n,lv])=>[id, `${n} Lv${lv}（ちから ${ATK_BASE[id]}）`]), ['manual','手入力']]},
   akBase:{label:'素のちから（手入力）', kind:'num', def:330},
   ...Object.fromEntries(ATK_PASSIVES.map(([k,n,v])=>[k, {label:`${n} +${v}`, kind:'chk', def:true}])),
   akKisho:{label:'輝晶効果', kind:'sel', def:'0', opts:KISHO_ATK.map((v,l)=>[String(l), l ? `Lv${l}（攻+${v}）` : 'なし']) },
+  akChaSeed:{label:'たね（おしゃれさ・1個＝+1）', kind:'sel', def:'11', opts:Array.from({length:12},(_,n)=>[String(n), n ? `${n}個（+${n}）${n===11?' 最大':''}` : '0個'])},
+  akChaTree:{label:'女神の木（おしゃれさ）のLv', kind:'sel', def:String(MEGAMI[MEGAMI.length-1]), opts:MEGAMI.map((v,i)=>[String(v), i ? `Lv${i+1}（+${v}）${i===MEGAMI.length-1?' 最大':''}` : 'Lv1（+0）'])},
+  akJwCha:LVSEL('宝珠「戦場のヴィーナス」（みりょく＋）', 3),
+  akChaEq:{label:'その他のおしゃれさ（手入力）', kind:'num', def:0},
+  akKishoW:{label:'ムチの輝晶効果', kind:'sel', def:'0', opts:KISHO_ATK.map((v,l)=>[String(l), l ? `Lv${l}（攻+${v}）` : 'なし']) },
+  akKishoB:{label:'弓の輝晶効果', kind:'sel', def:'0', opts:KISHO_ATK.map((v,l)=>[String(l), l ? `Lv${l}（攻+${v}）` : 'なし']) },
   akBushin:LVSEL('宝珠「武神の豪腕」（ちから＋）', 1),
   ...Object.fromEntries(GOKUI.map(([k,n,c,step,u,,note])=>[k, {label:`<span class="gkl"><span class="nw">${n}</span><wbr><span class="nw gkc">（${c}${note ? '・'+note : ''}）</span></span>`, kind:'sel', def:String(k==='akGk_ligerS' ? 0 : LV_MAX*step),   // 真髄は初期値Lv0（ユーザー指定）
     opts:Array.from({length:LV_MAX+1},(_,l)=>[String(l*step), l ? `Lv${l}（+${l*step}${u}）${l===LV_MAX?' 最大':''}` : 'なし（Lv0）'])}])),
@@ -1661,14 +1741,14 @@ const CTRL = {
     opts:MEGAMI.map((v,i)=>[String(v), i ? `Lv${i+1}（+${v}）${i===MEGAMI.length-1?' 最大':''}` : 'Lv1（+0）']) },
   akOther:{label:'その他のちから＋（タロットなど）', kind:'num', def:0},
   akTkJob:{label:'職業スキル「特技のダメージ強化」', kind:'sel', def:'20', opts:[['0','—（選ばない）'],['5','+5（160P枠）'],['10','+10（170P枠）'],['20','+20（180〜200P枠）']]},
-  akSk_liger:{label:'ライガークラッシュの強化（ツメスキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（160P）'],['3','+3%（170P）'],['5','+5%（180P）']]},
-  akSk_beast:{label:'ビーストファングの強化（まものマスタースキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['1','+1%（190P）'],['2','+2%（200P）']]},
-  akSk_god:{label:'ゴッドスマッシュの強化（ツメスキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['1','+1%（190P）'],['3','+3%（200P）']]},
-  akSk_summer:{label:'サマーソルトクローの強化（ツメスキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['6','+6%（160P）'],['8','+8%（170P）'],['10','+10%（180P）']]},
-  akSk_shine:{label:'シャイニングボウの強化（弓スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（160P）'],['3','+3%（170P）'],['5','+5%（180P）']]},
-  akSk_sun:{label:'サンライトアローの強化（弓スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（190P）'],['5','+5%（200P）']]},
-  akSk_fushi:{label:'不死鳥天舞の強化（片手剣スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（160P）'],['5','+5%（170P）'],['8','+8%（180P）']]},
-  akSk_haya:{label:'超はやぶさ斬りの強化（片手剣スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['6','+6%（160P）'],['8','+8%（170P）'],['10','+10%（180P）']]},
+  akSk_liger:{label:'ライガークラッシュの強化（ツメスキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（160P）'],['3','+3%（170P）'],['5','+5%（180P以上）']]},
+  akSk_beast:{label:'ビーストファングの強化（まものマスタースキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['1','+1%（160〜190P）'],['2','+2%（200P）']]},
+  akSk_god:{label:'ゴッドスマッシュの強化（ツメスキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['1','+1%（160〜190P）'],['3','+3%（200P）']]},
+  akSk_summer:{label:'サマーソルトクローの強化（ツメスキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['6','+6%（160P）'],['8','+8%（170P）'],['10','+10%（180P以上）']]},
+  akSk_shine:{label:'シャイニングボウの強化（弓スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（160P）'],['3','+3%（170P）'],['5','+5%（180P以上）']]},
+  akSk_sun:{label:'サンライトアローの強化（弓スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（160〜190P）'],['5','+5%（200P）']]},
+  akSk_fushi:{label:'不死鳥天舞の強化（片手剣スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['2','+2%（160P）'],['5','+5%（170P）'],['8','+8%（180P以上）']]},
+  akSk_haya:{label:'超はやぶさ斬りの強化（片手剣スキル）', kind:'sel', def:'0', opts:[['0','—（選ばない）'],['6','+6%（160P）'],['8','+8%（170P）'],['10','+10%（180P以上）']]},
   akSkHigh:{label:'武器スキル 160〜200スキル', kind:'sel', def:'10', opts:[['0','—（選ばない）'],['5','装備時こうげき力+5（160P）'],['8','装備時こうげき力+8（170P）'],['10','装備時こうげき力+10（180P以上）']]},
   _stance:{label:'防御行動', kind:'sel', def:'none', opts:[['none','なし'],['bougyo','ぼうぎょ（25%）'],['yaiba','やいばのぼうぎょ（25%＋極意MAX 6%）']]},
   atk:{label:'ドグドラの攻撃力', kind:'num', def:1700},
@@ -1702,11 +1782,13 @@ const CTRL = {
   shieldFlat:{label:'盾の被ダメージ減（受けるダメージを○軽減）', kind:'num', def:0},
   eqAcc:{label:'アクセ・武器', kind:'num', def:0},
   wepSel:{label:'武器', kind:'sel', def:'none', opts:[]},
+  wepBow:{label:'弓（魔法戦士の持ち替え）', kind:'sel', def:'none', opts:[]},
+  wepWhip:{label:'ムチ（まもの使いの持ち替え）', kind:'sel', def:'none', opts:[]},
   ...Object.fromEntries([0,1,2,3,4].map(i=>['eqp_'+i, {label:'防具', kind:'sel', def:'manual', opts:[]}])),
   ...Object.fromEntries(['weapon',...ACC_ROWS].map(slot=>['eqd_'+slot, {label:'基礎守備', kind:'num', def:0}])),
   ...Object.fromEntries(ACC_ROWS.map(slot=>['acc_'+slot, {label:'アクセ', kind:'sel', def:'none', opts:[]}])),
   heartLv:{label:'キャラのこころのLv', kind:'sel', def:'10', opts:HEART_LVS},
-  ...Object.fromEntries(['weapon','shield','head','bodyU','bodyL','arm','foot',...ACC_ROWS].flatMap(slot=>[0,1,2].flatMap(n=>[
+  ...Object.fromEntries(['weapon','bow','whip','shield','head','bodyU','bodyL','arm','foot',...ACC_ROWS].flatMap(slot=>[0,1,2].flatMap(n=>[
     [`al_${slot}_${n}_t`, {label:'錬金効果・合成効果', kind:'sel', def:'', opts:[]}], [`al_${slot}_${n}_v`, {label:'値', kind:'num', def:0}]]))),
   ...Object.fromEntries([3,4].flatMap(n=>[
     [`al_waist_${n}_t`, {label:'ベルトの効果', kind:'sel', def:'', opts:[]}], [`al_waist_${n}_v`, {label:'値', kind:'num', def:0}]])),
@@ -1749,6 +1831,9 @@ const CTRL = {
   akJwShingyo:LVSEL('宝珠「神業の手」（きようさ＋）', 5),
   akJwKinDex:LVSEL('宝珠「禁断のきようさアップ」（きようさ＋・すばやさ−）', 3, 0),
   akDexEq:{label:'その他のきようさ（手入力）', kind:'num', def:0},
+  akDexDirect:{label:'きようさを直接入れる（0なら自動）', kind:'num', def:0},
+  akChaDirect:{label:'おしゃれさを直接入れる（0なら自動）', kind:'num', def:0},
+  akMpDirect:{label:'最大MPを直接入れる（0なら自動）', kind:'num', def:0},
   akMpSeed:{label:'ふしぎなきのみ（1個＝最大MP+1）', kind:'sel', def:'13', opts:Array.from({length:14},(_,n)=>[String(n), n ? `${n}個（+${n}）${n===13?' 最大':''}` : '0個'])},
   akMpTree:{label:'女神の木（最大MP）のLv', kind:'sel', def:String(MEGAMI[MEGAMI.length-1]), opts:MEGAMI.map((v,i)=>[String(v), i ? `Lv${i+1}（+${v}）${i===MEGAMI.length-1?' 最大':''}` : 'Lv1（+0）'])},
   akJwShinen:LVSEL('宝珠「深淵なる叡智」（最大MP＋）', 5),
@@ -1788,20 +1873,52 @@ const memJob = () => { try { return (MEMBERS.find(m=>m.id===curProfile)||{}).job
 const akJobId = () => S.akJob==='auto' ? memJob() : S.akJob;
 // ===== 必殺技に使う きようさ・最大MP =====
 // 職業の値はLv143の基本＋スキル（Lucky Room A表 ver8.1）。たね・女神の木の最大（11・13・33）も同じ表
+// [基本, スキル]（Lucky Room A表）。表示は2つに分ける
+const JOB_DEX2 = {ranger:[376,240], mamono:[197,210], mahosen:[141,210]}, JOB_CHA2 = {mamono:[178,150], ranger:[172,150], mahosen:[151,150]};
 const JOB_DEX = {ranger:616, mamono:407, mahosen:351}, JOB_MP = {mahosen:657, ranger:458, mamono:412};
 // 防具（レンジャー・魔法戦士が装備できるセット）：うでのきようさ（★なし）と、セット効果の [きようさ, 最大MP]。出典：極限攻略の各防具セットのページ
 // ★★★でうでのきようさが上がる分（IKEドラクエ10攻略の各防具ページの「出来」の表）
-const ARM_STAR3 = {s1:3,s2:5,s3:5,s5:3,s6:5,s7:5,s9:4,s10:5,s11:5,s13:3,s14:5,s15:5,s17:3,s18:5,s19:6,s21:3,s22:5,s23:5,s25:3,s26:5,s27:5,s29:3,s31:4,s32:4,s33:3,s34:4,s37:3,s38:4,s39:4,s41:3,s42:4,s43:4};
-const ARM_DEX = {s1:74,s2:127,s3:138,s5:72,s6:122,s7:132,s9:70,s10:117,s11:126,s13:68,s14:112,s15:120,s17:66,s18:107,s19:114,s21:64,s22:102,s23:109,s25:62,s26:97,s27:104,s29:60,s31:99,s32:94,s33:58,s34:92,s37:56,s38:87,s39:89,s41:53,s42:82,s43:84};
+// まもの使いの防具（IKEの各防具のページ：うでのきようさ、★★★で+5／+4）
+const ARM_STAR3 = {s0:5,s4:5,s8:5,s12:5,s16:5,s20:5,s24:5,s28:4,s35:4,s36:4,s40:4,s1:3,s2:5,s3:5,s5:3,s6:5,s7:5,s9:4,s10:5,s11:5,s13:3,s14:5,s15:5,s17:3,s18:5,s19:6,s21:3,s22:5,s23:5,s25:3,s26:5,s27:5,s29:3,s31:4,s32:4,s33:3,s34:4,s37:3,s38:4,s39:4,s41:3,s42:4,s43:4};
+const ARM_DEX = {s0:118,s4:114,s8:110,s12:106,s16:102,s20:98,s24:94,s28:90,s35:86,s36:82,s40:78,s1:74,s2:127,s3:138,s5:72,s6:122,s7:132,s9:70,s10:117,s11:126,s13:68,s14:112,s15:120,s17:66,s18:107,s19:114,s21:64,s22:102,s23:109,s25:62,s26:97,s27:104,s29:60,s31:99,s32:94,s33:58,s34:92,s37:56,s38:87,s39:89,s41:53,s42:82,s43:84};
 const SET_DEXMP = {s2:[0,17],s3:[100,0],s6:[0,15],s7:[95,0],s10:[0,14],s11:[90,0],s14:[0,13],s15:[85,0],s18:[60,12],s19:[80,0],s22:[0,11],s23:[75,0],s26:[0,10],s27:[70,0],s30:[0,8],s31:[65,0],s32:[60,0],s38:[0,8],s39:[55,0],s42:[0,8],s43:[50,0]};
 // アクセ本体の [きようさ, 最大MP]（0のものは省略）。出典：IKEドラクエ10攻略のアクセ検索（詳細表示）
 const ACC_DEXMP = {'かいとうの仮面':[30,0],'はくあいのゆびわ':[0,5],'はじまりの紋章':[0,1],'ひらめきのゆびわ':[0,2],'ようせいの首かざり':[0,2],'アガレスの大紋章':[5,0],'アヌビスのアンク':[0,10],'アヌビスのブローチ':[0,8],'アモンの大紋章':[5,0],'オシリスのアンク':[0,6],'オシリスのブローチ':[0,6],'ガナン帝国の勲章':[20,0],'グレモリーの大紋章':[5,0],'ゴージャスなゆびわ':[0,2],'セトのアンク':[0,8],'セトのブローチ':[0,8],'ソーサリーリング':[0,5],'デスマスク':[4,4],'ハルファスの大紋章':[5,0],'バステトのアンク':[0,6],'バステトのブローチ':[0,4],'ピンクパールリング':[0,2],'ブエルの大紋章':[5,0],'冥雲魔神の勲章':[12,0],'夢幻魔王の勲章':[8,0],'忠義の勲章':[10,0],'教授のメガネ':[0,5],'旅立ちのこころ':[0,1],'邪教司祭の勲章':[25,0],'魔犬の仮面':[4,4]};
 // キャラのこころのLv1〜10の [きようさ], [最大MP]。出典：あせろぐ「異界アスタルジア こころ1」（Lv10はIKEと一致）
 const L10 = [1,2,3,4,5,6,7,8,9,10];
 const HEART_DEXMP = {'イルーシャのこころ':[0,L10],'エステラのこころ':[[1,2,3,4,4,5,5,6,7,8],L10],'ヒューザのこころ':[[1,2,3,4,5,6,7,8,9,11],0],'リナーシェのこころ':[0,L10],'ドルタムのこころ':[0,L10],'アシュレイのこころ':[[0,2,3,4,4,5,5,6,7,8],0]};
+// おしゃれさ＝みりょく＋武器・防具・アクセのおしゃれさ（DQ10大辞典【おしゃれさ】）。みりょく：職業はLv143の基本＋スキル（Lucky Room A表の「魅力」）。防具はIKEの各防具のページ（★では変わらない）、アクセ本体はIKEのアクセ検索の「洒落」
+const JOB_CHA = {mamono:328, ranger:322, mahosen:301};
+// セット効果のおしゃれさ（IKEの各セットのページ。まもの使いの防具）
+const SET_CHA = {s35:45, s36:45, s40:40};
+const ARM_CHA = {"s0": [31, 35, 27, 17, 17], "s4": [30, 34, 26, 17, 17], "s8": [29, 33, 25, 17, 17], "s12": [28, 32, 24, 17, 17], "s16": [27, 31, 23, 17, 17], "s20": [0, 30, 22, 17, 17], "s24": [25, 29, 21, 17, 17], "s28": [24, 28, 20, 17, 17], "s35": [14, 18, 10, 8, 8], "s36": [13, 17, 9, 7, 7], "s40": [12, 16, 8, 7, 7]};
+const ACC_CHA = {"レプリカード":3,"いやしのメガネ": 5, "ふちなしメガネ": 3, "マジカルメガネ": 5, "ダンディサングラス": 10, "パーティーメガネ": 10, "かいとうの仮面": 8, "オカルトメガネ": 3, "ファントムマスク": 20, "地中ゴーグル": 2, "教授のメガネ": 2, "プリティサングラス": 10, "悪霊の仮面": 2, "黒アイパッチ": 2, "白アイパッチ": 2, "ねこひげ": 2, "かいけつマスク": 5, "モノクル": 4, "マスカレイドマスク": 25, "Ｖジャンプの仮面": 6, "超パーティー仮面": 2, "海魔の眼甲": 2, "アクセルギア": 1, "フワフワメガネ": 6, "Ｖジャンプの仮面改": 6, "ダークグラス": 10, "機神の眼甲": 2, "死神のピアス": 1, "ネレウスマスク": 4, "魔犬の仮面": 6, "Ｖロンのピアス": 1, "ラウンドメガネ": 10, "マーシャルピアス": 1, "レメディピアス": 1, "デスマスク": 6, "破壊神の眼甲": 2, "スライムピアス": 3, "サファイアのピアス": 6, "ブルーハートピアス": 6, "黒ぶちメガネ角": 3, "黒ぶちメガネ丸": 6, "フサフサのヒゲ": 2, "フサフサの白ヒゲ": 2, "エラい人のヒゲ": 2, "ハート型メガネ": 5, "星型メガネ": 5, "白ぶちメガネ丸": 6, "スライムベスピアス": 3, "メタスラピアス": 3, "ほしくずのピアス": 6, "ハートのピアス": 6, "芸人殺しのヒゲ": 8, "オーシャングラス": 2, "べっこうメガネ": 2, "リンゴのピアス": 2, "占い師のマスク": 1, "木彫りのロザリオ": 2, "まもりのペンダント": 3, "命のネックレス": 2, "ちからのペンダント": 3, "ちょうネクタイ": 10, "ハートのペンダント": 1, "バトルチョーカー": 6, "ようせいの首かざり": 5, "ラッキーペンダント": 4, "銀のロザリオ": 4, "魔王のネックレス": 2, "忠誠のチョーカー": 6, "金のロザリオ": 5, "智謀の首かざり": 4, "竜のうろこ": 5, "おうじょのあい": 1, "幻界王の首かざり": 5, "ラストチョーカー": 6, "赤竜の首かざり": 5, "黄金のロザリオ": 5, "海賊王の首飾り": 10, "ちからのゆびわ": 2, "きんのゆびわ": 2, "はやてのリング": 4, "ピンクパールリング": 5, "ひらめきのゆびわ": 4, "理性のリング": 3, "はくあいのゆびわ": 5, "聖印のゆびわ": 5, "めざましリング": 3, "破幻のリング": 3, "破毒のリング": 3, "破呪のリング": 3, "まんげつリング": 3, "ソーサリーリング": 5, "幻界闘士のゆびわ": 2, "幻界導師のゆびわ": 2, "武刃将軍のゆびわ": 2, "魔導将軍のゆびわ": 2, "軍神のゆびわ": 2, "神智のゆびわ": 2, "聖守護者のゆびわ": 1, "ゴージャスなゆびわ": 4, "断罪のゆびわ": 1, "セトのブローチ": 2, "セルケトのブローチ": 2, "イシスのブローチ": 2, "オシリスのブローチ": 2, "アヌビスのブローチ": 2, "バステトのブローチ": 8, "セトのアンク": 2, "セルケトのアンク": 2, "イシスのアンク": 2, "オシリスのアンク": 2, "アヌビスのアンク": 2, "バステトのアンク": 14, "おしゃれなベルト": 5, "隠者のベルト": 1, "ハイドラベルト": 1, "輝石のベルト": 3, "戦神のベルト": 3, "剛勇のベルト": 1, "しんぴのカード": 2, "不思議のカード": 3, "ひきよせのすず": 3, "まよけのすず": 3, "竜のおまもり": 8, "パワーチャーム": 4, "うさぎのおまもり": 2, "ロイヤルチャーム": 10, "ビーナスのなみだ": 25, "大地の竜玉": 8, "幸運のおまもり": 2, "大地の大竜玉": 8, "風雷のいんろう": 35, "氷闇の月飾り": 35, "炎光の勾玉": 35, "紫竜の煌玉": 8, "まもりのルビー": 1, "はじまりの紋章": 1, "グレモリーの紋章": 3, "グレモリーの大紋章": 3, "戦士の証": 3, "僧侶の証": 3, "魔法使いの証": 3, "武闘家の証": 3, "盗賊の証": 3, "旅芸人の証": 3, "パラディンの証": 3, "レンジャーの証": 3, "魔法戦士の証": 3, "スーパースターの証": 3, "バトルマスターの証": 3, "賢者の証": 3, "まもの使いの証": 3, "どうぐ使いの証": 3, "踊り子の証": 3, "占い師の証": 3, "天地雷鳴士の証": 3, "遊び人の証": 3, "デスマスターの証": 3, "魔剣士の証": 3, "海賊の証": 3, "ガーディアンの証": 3, "竜術士の証": 3, "万能の証": 3, "ルーキーの証": 3, "絆のエンブレム": 2, "絆のエンブレム改": 2, "絆のエンブレム極": 2, "こころの器": 3, "イルーシャのこころ10": 10, "エステラのこころ10": 10, "ハクオウのこころ10": 10, "ユーライザのこころ10": 10, "リナーシェのこころ10": 10, "ナンナのこころ10": 10};
+function chaCalc(){
+  const j = memJob(), jb = jobOf(j), L = [];
+  if (JOB_CHA2[j]) { L.push([`${jb[1]}の基本`, JOB_CHA2[j][0]]); L.push(['スキルライン（パッシブ・職業スキル）', JOB_CHA2[j][1]]); }
+  else L.push(['職業', JOB_CHA[j] || 0]);
+  L.push(['たね', num('akChaSeed')]);
+  L.push(['女神の木', num('akChaTree')]);
+  L.push(['戦場のヴィーナス', num('akJwCha')]);
+  const mi = L.reduce((a,x)=>a+x[1],0);   // ここまでがみりょく
+  const w = wepOf(S.wepSel); if (w) L.push([w[2], w[4].share || 0]);
+  { const st = wornSet(); if (st && SET_CHA[st[0]]) L.push([`${st[2]}（セット効果）`, SET_CHA[st[0]]]); }
+  for (let i=0;i<5;i++){ const a = setOf(S['eqp_'+i]), v = a && ARM_CHA[a[0]]; if (v && v[i]) L.push([a[6][i] || `${a[2]}（${['頭','からだ上','からだ下','うで','足'][i]}）`, v[i]]); }
+  ACC_ROWS.forEach(slot=>{ const a = accOf(S['acc_'+slot]); if (!a) return;
+    const lv10 = ACC_CHA[a[2]+'10']; if (lv10 && slot==='heart'){ L.push([`${a[2]}Lv${heartIdx()+1}`, Math.round(lv10*(heartIdx()+1)/10)]); return; }
+    if (ACC_CHA[a[2]]) L.push([a[2], ACC_CHA[a[2]]]); });
+  alEntries().forEach(([slot,nm,,v,txt])=>{ const m = String(txt).match(/おしゃれさ\+(\d+)/); if (m) L.push([/^伝承:/.test(txt) ? `${nm}の伝承` : `${nm}の錬金/合成`, +m[1]]); });
+  L.push(['その他（手入力）', num('akChaEq')]);
+  const items = L.filter(x=>x[1]);
+  return {items, total: items.reduce((a,x)=>a+x[1],0), mi};
+}
 function statCalc(kind){
+  const dk = {dex:'akDexDirect', cha:'akChaDirect', mp:'akMpDirect'}[kind];
+  if (dk && num(dk) > 0) return {items:[['直接入れた値', num(dk)]], total:num(dk), mi:null, direct:true};
+  if (kind==='cha') return chaCalc();
   const dex = kind==='dex', j = memJob(), jb = jobOf(j), L = [];
-  L.push([jb ? `${jb[1]}（基本＋スキル）` : '職業', (dex ? JOB_DEX : JOB_MP)[j] || 0]);
+  if (dex && JOB_DEX2[j]) { L.push([`${jb[1]}の基本`, JOB_DEX2[j][0]]); L.push(['スキルライン（パッシブ・職業スキル）', JOB_DEX2[j][1]]); }
+  else L.push([jb ? `${jb[1]}（基本＋スキル）` : '職業', (dex ? JOB_DEX : JOB_MP)[j] || 0]);
   L.push([dex ? 'きようさのたね' : 'ふしぎなきのみ', num(dex ? 'akDexSeed' : 'akMpSeed')]);
   L.push(['女神の木', num(dex ? 'akDexTree' : 'akMpTree')]);
   L.push([dex ? '神業の手' : '深淵なる叡智', num(dex ? 'akJwShingyo' : 'akJwShinen')]);
@@ -1819,8 +1936,17 @@ function statCalc(kind){
   const items = L.filter(x=>x[1]);
   return {items, total: items.reduce((a,x)=>a+x[1],0)};
 }
-const statOutHTML = kind => { const c = statCalc(kind);
-  return `${kind==='dex' ? 'きようさ' : '最大MP'} ${fmt(c.total)}<small>${c.items.map(([n,v])=>`<span class="nw">${n} ${v}</span>`).join('＋<wbr>')}</small>`; };
+const statListHTML = c => `<ul class="statlist">${c.items.map(([n,v])=>`<li><span>${n}</span><b>${fmt(v)}</b></li>`).join('')}</ul>`;
+const statOutHTML = kind => {
+  // パペットマン召喚：ムチを持ったときの きようさ と おしゃれさ を、合計・内訳の順にまとめて出す
+  if (kind==='puppet'){ const w = wepOf(S.wepWhip);
+    return whipSwap(()=>{ const d = statCalc('dex'), c = statCalc('cha');
+      return `<div class="pupsum">きようさ＋おしゃれさ <b>${fmt(d.total+c.total)}</b></div>
+        <div class="pupcols"><div><div class="puph">きようさ <b>${fmt(d.total)}</b></div>${statListHTML(d)}</div>
+        <div><div class="puph">おしゃれさ <b>${fmt(c.total)}</b><small>${c.direct ? '直接入れた値' : `<span class="nw">みりょく ${fmt(c.mi)}</span>＋<span class="nw">装備 ${fmt(c.total-c.mi)}</span>`}</small></div>${statListHTML(c)}</div></div>`; })
+      + `<div class="sub">${num('akDexDirect')>0 && num('akChaDirect')>0 ? '直接入れた値で計算しています' : w ? `ムチ（${w[2]}）を持ったときの値` : 'ムチを選んでいないので、右手の武器の値'}</div>`; }
+  if (/W$/.test(kind)){ const k = kind.slice(0,-1), w = wepOf(S.wepWhip); return whipSwap(()=>statOutHTML(k)) + `<div class="sub">${w ? `ムチ（${w[2]}）を持ったときの値` : 'ムチを選んでいないので、右手の武器の値'}</div>`; } const c = statCalc(kind);
+  return `${kind==='dex' ? 'きようさ' : kind==='cha' ? 'おしゃれさ' : '最大MP'} <b class="outnum">${fmt(c.total)}</b>${kind==='cha' && !c.direct ? `（みりょく ${fmt(c.mi)}＋装備のおしゃれさ ${fmt(c.total-c.mi)}）` : ''}<ul class="statlist">${c.items.map(([n,v])=>`<li><span>${n}</span><b>${fmt(v)}</b></li>`).join('')}</ul>`; };
 function atkCalc(){
   const w = wepOf(S.wepSel), cat = w ? w[1] : '', job = memJob();
   const L = [];   // [名前, 値, 区分]
@@ -1848,6 +1974,8 @@ function atkCalc(){
   const total = S.akMode==='direct' ? num('akDirect') : Object.values(parts).reduce((a,b)=>a+b,0);
   return {items, parts, total, line, cat, w};
 }
+// 内訳の表示：G＝[[区分の名前, 色の番号, 小計, [[名前, 値]…]]…]
+const bdGroupsHTML = G => `<div class="bdgs">${G.map(([n,i,t,L])=>`<div class="bdgrp"><div class="bdgh"><span class="chip c${i}">${n}</span><b>${fmt(t)}</b></div><ul class="statlist">${L.map(([a,v])=>`<li><span>${a}</span><b>${fmt(v)}</b></li>`).join('')}</ul></div>`).join('')}</div>`;
 // 特技のダメージ＋の合計（区分ごとに色分け）
 function tkOutHTML(){
   const L = atkFlat().skill, total = L.reduce((a,x)=>a+x[1],0);
@@ -1855,20 +1983,20 @@ function tkOutHTML(){
   const NAMES = [['sei','冥夢の精'],['sk','スキルライン'],['wep','武器'],['acc','アクセ'],['al','錬金・合成・伝承']];
   const use = NAMES.map((x,i)=>[...x,i]).map(([k,n,i])=>[k,n,i,L.filter(x=>x[2]===k)]).filter(x=>x[3].length);
   const sub = r => r.reduce((a,x)=>a+x[1],0);
-  if (!use.length) return `特技のダメージ ＋0<small>特技1回ごとに足す固定ダメージ（多段の特技は1撃ごと）</small>`;
-  return `特技のダメージ ＋${fmt(total)}<small>特技1回ごとに足す固定ダメージ（多段の特技は1撃ごと）</small>`
-    + `<div class="formula akf"><div class="fsym">${use.map(([k,n,i])=>chip(n,i)).join('＋')}</div><div class="fval">${use.map(([k,n,i,r])=>chip(sub(r),i)).join('+')} = <b>${fmt(total)}</b></div><div class="bd">${use.map(([k,n,i,r])=>`${chip(n,i)} ${sub(r)} ＝ ${r.map(x=>`<span class="nw">${x[0]} ${x[1]}</span>`).join('＋<wbr>')}`).join('<br>')}</div></div>`;
+  if (!use.length) return `特技のダメージ <b class="outnum">＋0</b><small>特技1回ごとに足す固定ダメージ（多段の特技は1撃ごと）</small>`;
+  return `特技のダメージ <b class="outnum">＋${fmt(total)}</b><small>特技1回ごとに足す固定ダメージ（多段の特技は1撃ごと）</small>`
+    + `<div class="formula akf"><div class="fsym">${use.map(([k,n,i])=>chip(n,i)).join('＋')}</div><div class="fval">${use.map(([k,n,i,r])=>chip(sub(r),i)).join('+')} = <b>${fmt(total)}</b></div>${bdGroupsHTML(use.map(([k,n,i,r])=>[n, i, sub(r), r.map(x=>[x[0], x[1]])]))}</div>`;
 }
 const lvName2 = (k, name) => num(k) ? `${name}Lv${num(k)/((CTRL[k].opts[1]||[1])[0]||1)}` : name;
 function atkOutHTML(){
   const c = atkCalc();
-  if (S.akMode==='direct') return `最終攻撃力 ${fmt(c.total)}<small>直接入力の値をそのまま使います</small>`;
+  if (S.akMode==='direct') return `最終攻撃力 <b class="outnum">${fmt(c.total)}</b><small>直接入力の値をそのまま使います</small>`;
   const chip = (t, i) => `<span class="chip c${i}">${t}</span>`;
   const NAMES = [['str','ちから'],['wep','武器（★★★）'],['sk','武器スキル'],['eq','セット効果・アクセ・錬金・合成'],['plus','料理']];
   const use = NAMES.map((x,i)=>[...x,i]).filter(([k])=>c.parts[k]);
-  const bd = use.map(([k,n,i])=>`${chip(n,i)} ${c.parts[k]} ＝ ${c.items.filter(x=>x[2]===k).map(x=>`<span class="nw">${x[0]} ${x[1]}</span>`).join('＋<wbr>')}`).join('<br>');
-  return `最終攻撃力 ${fmt(c.total)}<small>与ダメージの計算に使う値（バイキルトなどはわざごとに掛けます）</small>`
-    + `<div class="formula akf"><div class="fsym">${use.map(([k,n,i])=>chip(n,i)).join('＋')}</div><div class="fval">${use.map(([k,n,i])=>chip(c.parts[k],i)).join('+')} = <b>${fmt(c.total)}</b></div><div class="bd">${bd}</div></div>`;
+  const bd = bdGroupsHTML(use.map(([k,n,i])=>[n, i, c.parts[k], c.items.filter(x=>x[2]===k).map(x=>[x[0], x[1]])]));
+  return `最終攻撃力 <b class="outnum">${fmt(c.total)}</b><small>与ダメージの計算に使う値（バイキルトなどはわざごとに掛けます）</small>`
+    + `<div class="formula akf"><div class="fsym">${use.map(([k,n,i])=>chip(n,i)).join('＋')}</div><div class="fval">${use.map(([k,n,i])=>chip(c.parts[k],i)).join('+')} = <b>${fmt(c.total)}</b></div>${bd}</div>`;
 }
 const EQ_KEYS = ['eqHead','eqBodyU','eqBodyL','eqArm','eqFoot','eqShield','eqAcc'];
 const ADD_KEYS = ['shieldSkill','renkin','defPlus'];
@@ -1902,7 +2030,7 @@ function atkFlat(){
 // 判定は枠ごと（武器の基礎効果・武器の錬金・腕の錬金・ベルト…）。同じ枠は何個当たっても1回。こころはそれぞれ別の枠とみなす
 // 発動したあとの付与率 ＝ 100%を上限に（1＋成功率アップ）× 耐性の倍率。発動率（○%）は成功率アップでも耐性でも変わらない
 const LK_RE = /攻撃時([\d.]+)%でルカニ/;
-// ムチは このツールの武器にないので、錬金と基礎効果をこの欄で入れる（武器の欄の錬金・基礎効果の代わりに使う）
+// ムチ：STEP 01の「ムチ（持ち替え）」（wepWhip・al_whip_*）の基礎効果と錬金を使う。一覧にないムチは基礎効果を lkWB に手で入れる
 const lkWhip = () => S.lkHits==='2';
 const isRanger = () => curProfile==='ranger';
 // レンジャーのツメスキル110「攻撃時25%でルカニ」（パッシブの枠）。ツメを装備しているときだけ
@@ -1912,8 +2040,13 @@ function lukaniFrames(){
   const w = wepOf(S.wepSel), whip = lkWhip();
   if (lkClawOn()) fr.push({name:'ツメスキル110（パッシブ）', ps:[25]});
   if (whip){
-    if (num('lkWB')) fr.push({name:'ムチの基礎効果', ps:[num('lkWB')]});
-    const ws = ['lkW0','lkW1','lkW2'].map(k=>num(k)).filter(v=>v>0);
+    // 前の形（ムチの錬金を lkW0〜2 に数で入れていた）の保存は、ムチの錬金の枠に移す
+    if (['lkW0','lkW1','lkW2'].some(k=>num(k)>0) && [0,1,2].every(n=>!S[`al_whip_${n}_t`])){
+      ['lkW0','lkW1','lkW2'].forEach((k,n)=>{ if (num(k)>0){ S[`al_whip_${n}_t`] = '攻撃時#%でルカニ'; S[`al_whip_${n}_v`] = num(k); } S[k] = 0; }); }
+    const wh = wepOf(S.wepWhip);
+    if (wh) wh[5].forEach(t=>{ const v = lk(t); if (v) fr.push({name:`${wh[2]}（ムチの基礎効果）`, ps:[v]}); });
+    else if (num('lkWB')) fr.push({name:'ムチの基礎効果', ps:[num('lkWB')]});
+    const ws = [0,1,2].map(n=>S[`al_whip_${n}_t`]==='攻撃時#%でルカニ' ? num(`al_whip_${n}_v`) : 0).filter(v=>v>0);
     if (ws.length) fr.push({name:'ムチの錬金', ps:ws});
   } else if (w) w[5].forEach(t=>{ const v = lk(t); if (v) fr.push({name:`${w[2]}（武器の基礎効果）`, ps:[v]}); });
   const by = {};
@@ -2052,15 +2185,22 @@ const REFS = [
   ['dicSaika','与ダメージ計算','DQ10大辞典 第二版','【災禍の陣】','D%E3%80%90%E7%81%BD%E7%A6%8D%E3%81%AE%E9%99%A3%E3%80%91','陣の中の敵の被ダメージ+50%（被ダメージ増加と足し算）'],
   ['dicDF','与ダメージ計算','DQ10大辞典 第二版','【ダークフォース】','D%E3%80%90%E3%83%80%E3%83%BC%E3%82%AF%E3%83%95%E3%82%A9%E3%83%BC%E3%82%B9%E3%80%91','無属性・武器依存の攻撃に闇と土を付ける'],
   ['dicAnubis','与ダメージ計算','DQ10大辞典 第二版','【アヌビスアタック】','D%E3%80%90%E3%82%A2%E3%83%8C%E3%83%93%E3%82%B9%E3%82%A2%E3%82%BF%E3%83%83%E3%82%AF%E3%80%91','きようさ800で1500±25×3回・きようさ1で約+0.71・守備力ゼロ12秒・極意+2%/Lv'],
+  ['dicFB','与ダメージ計算','DQ10大辞典 第二版','【フォースブレイク】','D%E3%80%90%E3%83%95%E3%82%A9%E3%83%BC%E3%82%B9%E3%83%96%E3%83%AC%E3%82%A4%E3%82%AF%E3%80%91','通常攻撃の2.0倍・テンションが乗らない・全属性耐性低下（小50%／大100%）'],
+  ['dicPuppet','与ダメージ計算','DQ10大辞典 第二版','【パペットマンのこころ】','D%E3%80%90%E3%83%91%E3%83%9A%E3%83%83%E3%83%88%E3%83%9E%E3%83%B3%E3%81%AE%E3%81%93%E3%81%93%E3%82%8D%E3%80%91','パペットマン召喚：範囲にダメージ＋状態変化耐性低下・行動間隔延長2段階・土属性耐性低下'],
+  ['hiduKokoro81','与ダメージ計算','ひづきのもっさりドラクエ10ブログ','【ver8.1】追加された『まもののこころ』全5種','https://scarletmoon.blog.jp/archives/97948803.html','パペットマジック：装備者のきようさとおしゃれさに応じてダメージ量がアップ'],
+  ['ikeWhip','与ダメージ計算','IKEドラクエ10攻略','武器検索（ムチ・Lv100以上）','https://dq10.i-k-e.net/item/wep/?Category=%E3%83%A0%E3%83%81&Lv=100-&Disp=DETAIL','ムチの攻撃力・きようさ・おしゃれさ・基礎効果'],
+  ['ikeArmShare','与ダメージ計算','IKEドラクエ10攻略','各防具のページ（まもの使いの防具）','https://dq10.i-k-e.net/item/%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%82%B8%E3%83%A3%E3%82%B1%E3%83%83%E3%83%88','防具のおしゃれさ（できのよさでは変わらない）'],
+  ['kyoKokoro81','与ダメージ計算','ドラクエ10攻略極限ブログ','バージョン8.1の新しい魔物の心の効果！','https://xn--10-yg4a1a3kyh.jp/blog/27272/','パペットマジック：CT30秒・「きようさ＋みりょく」依存（合計600で1340、1700で3830程度。ざっくりの測定）'],
   ['dicEnergy','与ダメージ計算','DQ10大辞典 第二版','【エナジーフォール】','D%E3%80%90%E3%82%A8%E3%83%8A%E3%82%B8%E3%83%BC%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%80%91','消費MP×10の光属性ダメージ・上限29999・極意+2%/Lv（与ダメージ増加の枠）'],
-  ['luckyA','与ダメージ計算','Lucky Room','A表_ver8.1（Lv143）','https://luckyroom.blog.jp/archives/88272823.html','Lv143の基本＋スキルのきようさ・最大MP（レンジャー616・魔法戦士MP657など）、たね・女神の木の最大'],
+  ['luckyA','与ダメージ計算','Lucky Room','A表_ver8.1（Lv143）','https://luckyroom.blog.jp/archives/88272823.html','Lv143の基本＋スキルのきようさ・最大MP・魅力（まもの使い328など）、たね・女神の木・宝珠の最大'],
   ['panHissatsu','与ダメージ計算','下町豆腐屋ブログ','「新必殺技」の仕様を解説！「テンション・会心・フォース」が有効なのかを徹底検証！！','https://pan1946.com/archives/19111','テンションはレンジャー（アヌビスアタック）だけ無効・無属性の必殺技はフォースで属性が付く・エナジーフォール（光）はフォースで変わらない'],
   ['panBelt','与ダメージ計算','下町豆腐屋ブログ','「新必殺技」で属性ダメージアップは有効！？「輝石／戦神のベルト」で徹底検証！！','https://pan1946.com/archives/20569','必殺技にも「□属性の特技の攻撃ダメージ+%」と「特技のダメージ＋」が乗る（メドローアを除く）'],
-  ['dicJwFire','与ダメージ計算','DQ10大辞典 第二版','宝珠/炎','https://wikiwiki.jp/dq10dic2nd/%E5%AE%9D%E7%8F%A0/%E7%82%8E','神業の手（きようさ+5/Lv）・深淵なる叡智（最大MP+5/Lv）'],
+  ['dicOshare','与ダメージ計算','DQ10大辞典 第二版','【おしゃれさ】','D%E3%80%90%E3%81%8A%E3%81%97%E3%82%83%E3%82%8C%E3%81%95%E3%80%91','おしゃれさ＝みりょく＋武器・防具・装飾品のおしゃれさ'],
+  ['dicJwFire','与ダメージ計算','DQ10大辞典 第二版','宝珠/炎','https://wikiwiki.jp/dq10dic2nd/%E5%AE%9D%E7%8F%A0/%E7%82%8E','神業の手（きようさ+5/Lv）・深淵なる叡智（最大MP+5/Lv）・戦場のヴィーナス（みりょく+3/Lv・最大18）'],
   ['dicJwWind','与ダメージ計算','DQ10大辞典 第二版','宝珠/風','https://wikiwiki.jp/dq10dic2nd/%E5%AE%9D%E7%8F%A0/%E9%A2%A8','禁断のきようさアップ（+3/Lv）・禁断のMPアップ（+2/Lv）'],
   ['ikeArm','与ダメージ計算','IKEドラクエ10攻略','各防具のページ（例：ミラージュグラブ）','https://dq10.i-k-e.net/item/%E3%83%9F%E3%83%A9%E3%83%BC%E3%82%B8%E3%83%A5%E3%82%B0%E3%83%A9%E3%83%96','うでの防具のできのよさ★★★で増えるきようさ（セットごとに+3〜+6）'],
   ['kyoBgset','与ダメージ計算','ドラクエ10極限攻略データベース','防具セット（各セットのページ）','https://xn--10-yg4a1a3kyh.jp/a_bgset/dq10_bgset_lsl_135.html','レンジャー・魔法戦士の防具のうでのきようさ・セット効果のきようさ/最大MP'],
-  ['ikeAccSearch','与ダメージ計算','IKEドラクエ10攻略','アクセサリー検索（詳細表示）','https://dq10.i-k-e.net/item/acs/search?Disp=DETAIL','アクセ本体のきようさ・最大MP'],
+  ['ikeAccSearch','与ダメージ計算','IKEドラクエ10攻略','アクセサリー検索（詳細表示）','https://dq10.i-k-e.net/item/acs/search?Disp=DETAIL','アクセ本体のきようさ・最大MP・おしゃれさ'],
   ['dicCap','与ダメージ計算','DQ10大辞典 第二版','【ダメージ上限】','D%E3%80%90%E3%83%80%E3%83%A1%E3%83%BC%E3%82%B8%E4%B8%8A%E9%99%90%E3%80%91','1撃ごとの上限（Ver.8.1）：CT特技9999・通常攻撃1999（竜の脈動で引き上げ）・必殺技9999（エナジーフォールは29999）'],
   ['dicTension','与ダメージ計算','DQ10大辞典 第二版','【テンションアップ】','D%E3%80%90%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%A2%E3%83%83%E3%83%97%E3%80%91','5/20/50/100で×1.5/2/2.5/3.5＋固定値10/20/30/40（Lv45以上）。多段攻撃は1撃目だけ。固定値にも与ダメ・被ダメ・属性の倍率が掛かる'],
   ['dicTsume','与ダメージ計算','DQ10大辞典 第二版','【ツメスキル】','D%E3%80%90%E3%83%84%E3%83%A1%E3%82%B9%E3%82%AD%E3%83%AB%E3%80%91','180・200スキル：ライガークラッシュの強化+2/3/5%・サマーソルトクローの強化+6/8/10%・ゴッドスマッシュの強化+1/3%'],
@@ -2096,11 +2236,12 @@ const SECTIONS = [
   {title:'守備力', type:'phys', cite:'lucky,dmgAll,dicShield,kyoKindan', for:'通常攻撃・しっぽアタック', keys:DEF_KEYS, wide:true},
   {title:'攻撃力', page:'atk', cite:'dicAtk,luckyAtk,luckyBase,ikePassive,ikeTree,dicTree,kyoSet,kyoKindan,dqBushin,dicClaw,dicSword,dicBow,kyoSk160', for:'通常攻撃・特技の攻撃力', keys:AK_KEYS, wide:true},
   {title:'特技のダメージ＋', page:'atk', cite:'dicTk180,dicMamoM,dicSurv,dicForce,dicBow,dicMartial,ikeAcc', for:'冥夢の精・スキルライン・武器・アクセ・錬金の合計', keys:['seiMu','akTkJob','#tkout'], wide:true},
-  {title:'必殺技のステータス', page:'atk', cite:'luckyA,dicJwFire,dicJwWind,kyoBgset,ikeArm,ikeAccSearch,aseHeart', for:'アヌビスアタックのきようさ・エナジーフォールの最大MP', keys:['#h:きようさ（アヌビスアタック）','akDexSeed','akDexTree','akJwShingyo','akJwKinDex','akDexEq','#statout:dex','#h:最大MP（エナジーフォール）','akMpSeed','akMpTree','akJwShinen','akJwKinMp','akMpEq','#statout:mp'], wide:true},
-  {title:'180・200スキル', page:'atk', cite:'dicTsume,dicYumi,dicKatate,dicMamoMaster', for:'特技の強化（攻撃力+10などとは同時に選べない）', keys:['akSk_liger','akSk_beast','akSk_god','akSk_summer','akSk_shine','akSk_sun','akSk_fushi','akSk_haya'], wide:true},
-  {title:'宝珠', page:'atk', cite:'dicJwDark,dicJwLight,ranbuJwDark,ranbuJwLight,dicDmgUp,ranbuShinzui,kyoDmgCalc,ikeButou65', for:'この人の職業の特技の極意（Lv6まで）', keys:GOKUI_KEYS, wide:true},
+  {title:'必殺技のステータス', page:'atk', cite:'luckyA,dicJwFire,dicJwWind,kyoBgset,ikeArm,ikeArmShare,ikeAccSearch,aseHeart', for:'アヌビスアタックのきようさ・エナジーフォールの最大MP・パペットマン召喚のきようさとおしゃれさ', keys:['#h:きようさ（アヌビスアタック）','akDexDirect','akDexSeed','akDexTree','akJwShingyo','akJwKinDex','akDexEq','#statout:dex','#h:最大MP（エナジーフォール）','akMpDirect','akMpSeed','akMpTree','akJwShinen','akJwKinMp','akMpEq','#statout:mp','#h:きようさ・おしゃれさ（パペットマン召喚）','akDexDirect','akChaDirect','akDexSeed','akDexTree','akJwShingyo','akJwKinDex','akDexEq','#statout:dexW','akChaSeed','akChaTree','akJwCha','akChaEq','#statout:chaW'], wide:true},
+  {title:'スキルライン', cls:'skl', page:'atkL', cite:'kyoSk160,dicTk180,dicTsume,dicYumi,dicKatate,dicMamoMaster', for:'160〜200スキルをまとめて設定。ほかの欄の同じ項目と連動', keys:['#h:武器スキル','akSkHigh','#h:職業スキル','akTkJob','#h:特技の強化（180・200スキル。攻撃力+10などとは同時に選べない）','akSk_liger','akSk_beast','akSk_god','akSk_summer','akSk_shine','akSk_sun','akSk_fushi','akSk_haya'], wide:true},
+  {title:'宝珠', page:'atk', cite:'dicJwDark,dicJwLight,ranbuJwDark,ranbuJwLight,dicDmgUp,ranbuShinzui,kyoDmgCalc,ikeButou65', for:'<span data-memjobname>選択中の職業</span>の特技の極意（Lv6まで）', keys:GOKUI_KEYS, wide:true},
   {title:'ルカニの確率', page:'lk', cite:'atkFx,succUp', for:'攻撃時ルカニ・ドグドラ相手', keys:['lkHits','lkSucc','lkRes','lkClaw','#lkwhip','#lkeq','#lkside','#lukani'], wide:true},
   {title:'料理', page:'atk', cite:'kyoFood,ranbuFood', for:'同時に効くのは1つ', row:'foodrow', keys:['foodSel','foodStar'], foot:'#foodfx'},
+  {title:'スキルライン', cls:'skl', col:'L', cite:'dicShield,kyoSkill', for:'160〜200スキルをまとめて設定。ほかの欄の同じ項目と連動', keys:['#h:盾スキル（盾を装備しているときだけ）','skHigh','#h:職業スキル（被ダメージ軽減）','skill180'], wide:true},
   {title:'被ダメージ軽減', pair:true, cite:'dicFlat,kyoUtare,kyoSkill,kyoSet', for:'全わざ・1回ごと', row:'flatrow', keys:['utare','skill180','otherFlat'], foot:'#flatsum'},
   {title:'料理', pair:true, cite:'kyoFood,ranbuFood', for:'同時に効くのは1つ', row:'foodrow', keys:['foodSel','foodStar'], foot:'#foodfx'},
   {title:'宝珠', cite:'kyoTeppeki', for:'呪文・ブレス・炎・風・闇', keys:['#res:'+RES_ALL.join(',')], wide:true, nocols:true},
@@ -2156,8 +2297,8 @@ function ctrlHTML(k){
   if (k==='#akwep') return `<div class="psum akwep" data-wrap="#akwep" data-akwep></div>`;
   if (k==='#atksum') return `<div class="psum" data-wrap="#atksum" data-atksum></div>`;
   if (k==='#lkwhip') return `<div class="lkwhip" data-wrap="#lkwhip"><table class="eqtbl lkwtbl"><thead><tr><th>部位</th><th>装備（基礎効果）</th><th>錬金効果</th></tr></thead><tbody><tr class="k-weapon"><th>ムチ</th>
-    <td class="eqsel"><label class="lkwb">攻撃時<input type="number" data-key="lkWB" min="0" step="any">%でルカニ</label><div class="eqfx">ムチそのものに付いていれば入れる</div></td>
-    <td class="eqal"><div class="al"><div class="alrow albulk"><span class="albulklab">一括</span><button type="button" class="almax" data-lkmaxall title="3つとも5%（超大成功込み）にする">すべてMax</button></div>${['lkW0','lkW1','lkW2'].map(k=>`<div class="alrow"><span class="alfix">攻撃時ルカニ</span><button type="button" class="almax" data-lkmax="${k}" title="5%（超大成功込み）">Max</button><input type="number" data-key="${k}" min="0" step="any"></div>`).join('')}</div></td></tr></tbody></table></div>`;
+    <td class="eqsel">${bareSel('wepWhip', opt('none','なし'))}<div class="eqfx" data-lkeqname="whip"></div><label class="lkwb" data-lkwbrow>攻撃時<input type="number" data-key="lkWB" min="0" step="any">%でルカニ</label><div class="eqfx" data-lkwbnote>一覧にないムチは、基礎効果をここに入れる</div></td>
+    <td class="eqal">${alCell('whip')}</td></tr></tbody></table><div class="fn">まもの使いのSTEP 01「ムチ（持ち替え）」と連動しています。錬金は効果を「攻撃時ルカニ」にして値を入れる</div></div>`;
   // ルカニの枠で、ルカニが付けられる部位（武器・うで・腰）の錬金効果をその場で変える。STEP 01 の装備と同じキーなので連動する
   if (k==='#lkeq') return `<div class="lkeq" data-wrap="#lkeq"><h5 class="lkeqh">装備の攻撃時ルカニ<small>STEP 01の「装備」と連動。効果を「攻撃時ルカニ」にして値を入れる（一括で3枠まとめても選べる）。こころはSTEP 01で選ぶ</small></h5><table class="eqtbl lkwtbl"><thead><tr><th>部位</th><th>装備</th><th>錬金効果</th></tr></thead><tbody>${[['weapon','武器'],['arm','うで'],['waist','腰']].map(([slot,nm])=>`<tr class="k-${slot}"><th>${nm}</th><td class="eqsel"><div class="eqfx" data-lkeqname="${slot}"></div></td><td class="eqal">${alCell(slot)}</td></tr>`).join('')}</tbody></table></div>`;
   if (k==='#eqbody') return `<div class="lkeq" data-wrap="#eqbody"><table class="eqtbl lkwtbl"><thead><tr><th>部位</th><th>装備</th><th>錬金効果</th></tr></thead><tbody><tr class="k-armor"><th>からだ上</th><td class="eqsel"><div class="eqfx" data-lkeqname="bodyU"></div></td><td class="eqal">${alCell('bodyU')}</td></tr></tbody></table><div class="fn">STEP 01の「装備」と連動しています</div></div>`;
@@ -2288,11 +2429,11 @@ function alCell(slot){
     const line = n => `<div class="alrow" data-alline="${slot}_${n}" hidden><span class="alfix" data-alfix="${slot}_${n}"></span>${bareSel(`al_${slot}_${n}_t`, opt('','—'))}<button type="button" class="almax" data-almax="${slot}_${n}" disabled>Max</button><input type="number" data-key="al_${slot}_${n}_v" min="0" step="any"></div>`;
     return `<div class="al"><div class="onenote" data-onenote="${slot}" hidden></div>${isHeart(slot)?`<div class="heartfx" data-heartfx="${slot}" hidden></div>`:''}${line(ONE_ATK)}${line(ONE_DEF)}<div class="onenote elnote" data-elnote="${slot}" hidden></div>${line(ONE_EL)}</div>`;
   }
-  const kisho = slot==='weapon' ? `<div class="alrow kisho" data-kisho><span class="alfix" data-fx="atk">輝晶効果</span>${bareSel('akKisho', CTRL.akKisho.opts.map(([v,t])=>opt(v,t)).join(''))}</div>` : '';
+  const kisho = slot==='weapon' || slot==='bow' || slot==='whip' ? `<div class="alrow kisho" data-kisho><span class="alfix" data-fx="atk">輝晶効果</span>${bareSel(slot==='bow' ? 'akKishoB' : slot==='whip' ? 'akKishoW' : 'akKisho', CTRL.akKisho.opts.map(([v,t])=>opt(v,t)).join(''))}</div>` : '';
   return `<div class="al" data-albox="${slot}"><div class="onenote" data-aldash hidden>—</div>${bulk}${belt}${rows}${den}${kisho}</div>`;
 }
 function equipHTML(){
-  const head = `<div class="eqtop"><div class="field" data-wrap="armorSet">防具セットでまとめて選ぶ（できのよさ★★★）${bareSel('armorSet', armorSetOpts())}</div></div>`;
+  const head = `<div class="eqcopy" data-acccopybox><span>アクセサリーを写す</span><select data-acccopy aria-label="写す元の職業"></select><button type="button" class="almax" data-acccopybtn>写す</button><small>錬金・合成・伝承とこころのLvもふくむ</small></div><div class="eqtop"><div class="field" data-wrap="armorSet">防具セットでまとめて選ぶ（できのよさ★★★）${bareSel('armorSet', armorSetOpts())}</div></div>`;
   const rows = EQ_ROWS.map(([slot,nm,kind,i])=>{
     let sel, dk;
     if (kind==='weapon'){ sel = bareSel('wepSel', wepOpts()); dk = 'eqd_weapon'; }
@@ -2301,7 +2442,8 @@ function equipHTML(){
     else { sel = bareSel('acc_'+slot, accOpts(slot)); dk = 'eqd_'+slot;
       if (slot==='heart') sel = `<div class="heartsel">${sel}${bareSel('heartLv', HEART_LVS.map(o=>opt(o[0],o[1])).join(''))}</div>`; }
     return `<tr data-eqrow="${slot}" class="k-${kind}"><th>${nm.replace('のこころ', 'の<span class="nb">こころ</span>')}</th><td class="eqsel">${sel}<div class="eqfx" data-eqfx="${slot}"></div>${kind==='acc'?`<div class="nodefnote" data-nodef="${slot}" hidden>守備力がつくアクセはありません</div>`:''}</td><td class="eqdef"><input type="number" data-key="${dk}" min="0"><span class="eqatk" data-eqatk="${slot}">—</span></td><td class="eqal">${alCell(slot)}</td></tr>`;
-  }).join('');
+  }).join('') + `<tr data-eqrow="bow" class="k-bow" hidden><th>弓<small class="nb">（持ち替え）</small></th><td class="eqsel">${bareSel('wepBow', opt('none','なし'))}<div class="eqfx">弓の特技はこの弓で計算します（右手に弓を持っているときはそちら）</div></td><td class="eqdef"></td><td class="eqal">${alCell('bow')}</td></tr>`
+    + `<tr data-eqrow="whip" class="k-whip" hidden><th>ムチ<small class="nb">（持ち替え）</small></th><td class="eqsel">${bareSel('wepWhip', opt('none','なし'))}<div class="eqfx">パペットマン召喚はこのムチを持ったときのきようさ・おしゃれさで計算します</div></td><td class="eqdef"></td><td class="eqal">${alCell('whip')}</td></tr>`;
   return head + `<div class="eqwrap"><table class="eqtbl"><thead><tr><th>部位</th><th>装備</th><th><span class="ondef" title="装備そのものの守備力。スカラ・スクルトの倍率がかかります（錬金・合成の守備力にはかかりません）">基礎守備<br><small style="font-weight:normal">スカラ対象</small></span><span class="onatk" title="装備そのものの攻撃力（武器はできのよさ★★★込み）。装備を選ぶと自動で入ります">基礎攻撃<br><small style="font-weight:normal">自動</small></span></th><th>錬金効果・合成効果</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -2430,21 +2572,34 @@ function atkMults(){
 }
 function atkTotalHTML(){
   const sum = L => Math.round(L.reduce((a,[,x])=>a+x.v,0)*10)/10;
-  const det = L => L.length ? `<div class="totdet">${L.map(([n,x])=>`<span class="nw">${n} ${x.v}%${x.k==='all'?'（全攻撃）':x.k==='elemAll'?'（全属性）':x.only?`（${x.only}のみ）`:''}</span>`).join('＋<wbr>')}</div>` : '';
-  const card = (name, val, zero, extra='') => `<div class="totcard${zero?' zero':''}"><h4>${name}</h4><div class="totbig">${val}</div>${extra}</div>`;
-  const a = atkCalc(), mu = atkMults(), tk = atkFlat().skill.reduce((x,y)=>x+y[1],0);
+  // 内訳：1行に1つ（名前 … 値）
+  const rows = L => L.length ? `<ul class="totlist">${L.map(([n,v])=>`<li><span>${n}</span><b>${v}</b></li>`).join('')}</ul>` : '';
+  const pct = ([n,x]) => [n + (x.k==='all'?'（全攻撃）':x.k==='elemAll'?'（全属性）':x.only?`（${x.only}のみ）`:''), '+'+x.v+'%'];
+  const card = (name, val, use, zero, extra='') => `<div class="totcard${zero?' zero':''}"><h4>${name}</h4><div class="totbig">${val}</div>${use ? `<div class="totuse">${use}</div>` : ''}${extra}</div>`;
+  const a = atkCalc(), mu = atkMults(), tkL = atkFlat().skill, tk = tkL.reduce((x,y)=>x+y[1],0), j = memJob();
   const rv = sum(mu.race);
-  // 特技に効く分（呪文だけのものは除く）。特技だけのものがあれば、通常攻撃の値も添える
+  // 攻撃力：ちから・武器・武器スキル・装備・料理ごとの小計
+  const NAMES = [['str','ちから'],['wep','武器（★★★）'],['sk','武器スキル'],['eq','セット効果・アクセ・錬金・合成'],['plus','料理']];
+  const atkRows = S.akMode==='direct' ? [['直接入れた値', fmt(a.total)]] : NAMES.filter(([k])=>a.parts && a.parts[k]).map(([k,n])=>[n, fmt(a.parts[k])]);
+  // 特技に効く属性（呪文だけのものは除く）
   const els = ELS.filter(e=>mu.el[e].some(([,x])=>x.k==='elem' && x.only!=='呪文'));
   const elCards = els.length ? els.map(e=>{ const L = mu.el[e].filter(([,x])=>x.only!=='呪文'), v = sum(L), n = sum(L.filter(([,x])=>!x.only));
-      return card(`${e}属性ダメージ`, '+'+v+'%'+(n!==v ? `<small>通常攻撃は+${n}%</small>` : ''), !v, det(L)); }).join('')
-    : card('属性ダメージ', mu.elAll.length ? '+'+sum(mu.elAll)+'%<small>全属性</small>' : '0%', !mu.elAll.length, det(mu.elAll));
-  return `<h3>設定の合計<small>バイキルトなどの状態変化は、わざごとに掛けます</small></h3>
+      return card(`${e}属性ダメージ`, '+'+v+'%'+(n!==v ? `<small>通常攻撃は+${n}%</small>` : ''), '', !v, rows(L.map(pct))); }).join('')
+    : card('属性ダメージ', mu.elAll.length ? '+'+sum(mu.elAll)+'%<small>全属性</small>' : '0%', '', !mu.elAll.length, rows(mu.elAll.map(pct)));
+  // 職業ごとに使う能力値（必殺技・召喚技）
+  const st = [];
+  if (j==='ranger') st.push(card('きようさ', fmt(statCalc('dex').total), 'アヌビスアタックに使う'));
+  if (j==='mahosen') st.push(card('最大MP', fmt(statCalc('mp').total), 'エナジーフォールに使う'));
+  if (j==='mamono'){ const v = whipSwap(()=>[statCalc('dex').total, statCalc('cha').total]), w = wepOf(S.wepWhip);
+    st.push(card('きようさ＋おしゃれさ', fmt(v[0]+v[1]), `パペットマン召喚に使う（${w ? 'ムチを持ったとき' : '右手の武器で'}）`, false, rows([['きようさ', fmt(v[0])], ['おしゃれさ', fmt(v[1])]]))); }
+  return `<h3>設定の合計<small>この職業のいまの設定から出した値です。バイキルトなどの状態変化は、わざごとに掛けます</small></h3>
     <div class="totgrid">
-      ${card('攻撃力', fmt(a.total))}
-      ${card('種族ダメージ（ドラゴン系）', rv ? '+'+rv+'%' : '0%', !rv, det(mu.race))}
+      ${(()=>{ const k = akAtkNow(), bk = Math.floor(k.base + k.up*0.4);   // バイキルト（こうげき力上昇2段階 +40%）：ちから・武器・アクセの攻撃力に掛かる
+        return card('攻撃力', `${fmt(a.total)}<small class="totbk">バイキルト後 <b>${fmt(bk)}</b></small>`, '特技・通常攻撃のダメージのもと', false, rows(atkRows)); })()}
+      ${card('種族ダメージ（ドラゴン系）', rv ? '+'+rv+'%' : '0%', 'ドグドラ（ドラゴン系）へのダメージが増える', !rv, rows(mu.race.map(pct)))}
       ${elCards}
-      ${card('特技のダメージ＋', tk ? '+'+fmt(tk) : '0', !tk)}
+      ${card('特技のダメージ＋', tk ? '+'+fmt(tk) : '0', '特技の1撃ごとに足す', !tk, rows(tkL.map(([n,v])=>[n, '+'+fmt(v)])))}
+      ${st.join('')}
     </div>`;
 }
 // ===== 計算 =====
@@ -2543,7 +2698,7 @@ function compute(m){
 
 // ===== 画面を組み立て =====
 const secHTML = sec => `
-  <div class="sbox${sec.wide?' wide':''}${sec.nocols?' full':''}"><h3>${sec.type?`<span class="type ${TYPE[sec.type][1]}">${TYPE[sec.type][0]}</span>`:''}${sec.title}${sec.cite?cite(sec.cite):''}${sec.for?`<span class="for">（${sec.for}）</span>`:''}</h3>
+  <div class="sbox${sec.cls?' '+sec.cls:''}${sec.wide?' wide':''}${sec.nocols?' full':''}"><h3>${sec.type?`<span class="type ${TYPE[sec.type][1]}">${TYPE[sec.type][0]}</span>`:''}${sec.title}${sec.cite?cite(sec.cite):''}${sec.for?`<span class="for">（${sec.for}）</span>`:''}</h3>
   ${sec.row ? `<div class="${sec.row}">${sec.keys.map(ctrlHTML).join('')}</div>${sec.foot?ctrlHTML(sec.foot):''}` : sec.wide&&!sec.nocols?groupHTML(sec.keys):sec.keys.map(ctrlHTML).join('')}</div>`;
 // 被ダメージのページ：左に装備、右に守備力・固定値・耐性 ／ 与ダメージのページ：攻撃
 $('settingsL').innerHTML = SECTIONS.filter(x=>x.col==='L').map(secHTML).join('');
@@ -2552,6 +2707,7 @@ const secsHTML = L => L.map((sec,i)=>(sec.pair && !(L[i-1]||{}).pair ? '<div cla
   + (sec.pair && !(L[i+1]||{}).pair ? '</div>' : '')).join('');
 $('settingsR').innerHTML = secsHTML(SECTIONS.filter(x=>x.col!=='L' && !x.page));
 $('settingsAtk').innerHTML = SECTIONS.filter(x=>x.page==='atk').map(secHTML).join('');
+$('memEquip').innerHTML = SECTIONS.filter(x=>x.page==='atkL').map(secHTML).join('');
 $('settingsLk').innerHTML = SECTIONS.filter(x=>x.page==='lk').map(secHTML).join('');
 document.querySelectorAll('[data-refs]').forEach(el=>el.innerHTML = refsHTML(el.closest('main').dataset.page));
 
@@ -2597,6 +2753,12 @@ const AK_MOVES = [
   {id:'shine', name:'シャイニングボウ', mult:0.75, hits:6, elem:'光', wep:['弓'], jobs:['mahosen'], gk:'akGk_shine', spec:'通常攻撃の0.75倍×6回・光属性・対象と周囲からランダム（全部当たったとき）', cite:'kyoShine'},
   {id:'fushi', name:'不死鳥天舞', mult:0.9, hits:4, wep:['片手剣'], jobs:['mahosen'], gk:'akGk_fushi', spec:'通常攻撃の0.9倍×4回・単体・武器の属性', cite:'kyoFushi'},
   {id:'haya', name:'超はやぶさ斬り', mult:0.75, hits:4, wep:['片手剣'], jobs:['mahosen'], gk:'akGk_haya', spec:'通常攻撃の0.75倍×4回・単体・武器の属性', cite:'kyoHaya'},
+  // フォースブレイク（DQ10大辞典）：通常攻撃の2.0倍の物理ダメージ・テンションは乗らない・武器の種類は問わない
+  {id:'fb', name:'フォースブレイク', mult:2, hits:1, noTen:true, jobs:['mahosen'], spec:'通常攻撃の2.0倍・単体・武器の属性・テンションは乗らない。当てると30秒間 全属性耐性低下（小50%／大100%）', cite:'dicFB'},
+  // パペットマン召喚（まもののこころ「パペットマンのこころ」・Ver.8.1）：パペットマジック。ダメージは きようさ＋おしゃれさ 依存（ユーザーの実測で確認。極限攻略ブログの「みりょく」はおしゃれさのことと見る）
+  // （ひづきのブログの説明文は「きようさとおしゃれさ」、極限攻略ブログは「きようさ＋みりょく」と書き、合計600で約1340、1700で約3830と測定）。
+  // 攻撃力・守備力は使わない扱い。テンション・フォースは乗らない扱い（未確認）
+  {id:'puppet', name:'パペットマン召喚', kind:'puppet', hissatsu:true, summon:true, whip:true, noTen:true, hits:1, heart:'a308', jobs:['mamono'], stat:'dex', spec:'パペットマジック・範囲・CT30秒・きようさ＋おしゃれさで決まる（実測で確認）。守備力・ウォークライは関係しない。土属性ではない（土に完全耐性のスコルパイドⅢにふつうに入る）（いずれも実測）。ダメージはツールで作った近似式（実測から）。当てると状態変化耐性低下・行動間隔2段階延長・土属性耐性低下', cite:'dicPuppet,kyoKokoro81,hiduKokoro81,dicOshare,ikeWhip'},
   // 必殺技：特技と同じく「特技のダメージ＋」「○属性の特技ダメージ+%」が乗る（下町豆腐屋ブログの検証）。守備力は使わない。アヌビスアタックはテンションが乗らない（同ブログ）
   {id:'anubis', name:'アヌビスアタック', kind:'anubis', hissatsu:true, noTen:true, hits:3, jobs:['ranger'], gk:'akGk_anubis', stat:'dex', spec:'必殺技・きようさ800で1500±25×3回（きようさ1につき約+0.71）・当てると守備力ゼロ（12秒）', cite:'dicAnubis,luckyA,panHissatsu,panBelt'},
   {id:'energy', name:'エナジーフォール', kind:'energy', hissatsu:true, hits:1, elem:'光', jobs:['mahosen'], gk:'akGk_energy', stat:'mp', cap:29999, spec:'必殺技・MPを全部使い、消費MP×10の光属性ダメージ', cite:'dicEnergy,luckyA,panHissatsu,panBelt'},
@@ -2610,14 +2772,37 @@ const AKB_OFF = {akBWar:'0'};
 const akG = (g, v) => g==='akBWar' ? (S.akBWar==='auto' ? memJob()==='mamono' : S.akBWar==='1') : String(S[g]||'')===v;
 // 特技ごとのバフ・デバフ：S['akO_特技id'] に {grp:値} を JSON で持つ（全体の設定と違うものだけ）。AK_M：いま計算している特技
 let AK_M = null;
-const akOv = id => { try { const o = JSON.parse(S['akO_'+id]||'{}'); return o && typeof o==='object' ? o : {}; } catch(e){ return {}; } };
+// フォースブレイク：被ダメージ上昇・全属性耐性低下は当てたあとに入るので最初はオフ（土耐性低下は全体の設定のまま）。サマーソルトクロー：被ダメージ上昇は自分で入れるので最初はオフ
+const AK_DEF_OV = {fb:{akBHit:'', akBAll:''}, summer:{akBHit:''}};
+const akDefOv = id => ({...(AK_DEF_OV[id] || {})});
+const akOv = id => { if (!S['akO_'+id]) return akDefOv(id); try { const o = JSON.parse(S['akO_'+id]); return o && typeof o==='object' ? o : {}; } catch(e){ return {}; } };
+// 最初の設定から変えているか（「全体の設定に戻す」は最初の設定に戻す）
+const akOvChanged = (id, o) => JSON.stringify(Object.entries(o).sort()) !== JSON.stringify(Object.entries(akDefOv(id)).sort());
+// セクション02の特技の設定：ov がなければ最初の設定
+const tsOvOf = (st, mv) => st.ov && typeof st.ov==='object' ? st.ov : akDefOv(mv);
 const akGEff = g => g==='akBWar' ? (akG(g,'1') ? '1' : '0') : String(S[g]||'');
 let AK_X = null;   // セクション02で計算しているとき {glob:全員の設定, ov:その人の特技だけの設定}
 const akOn = (g, v) => { if (AK_X){ const val = g in AK_X.ov ? AK_X.ov[g] : g in AK_X.glob ? AK_X.glob[g] : CTRL[g].def;
     return g==='akBWar' ? (val==='auto' ? memJob()==='mamono' : val==='1') : String(val)===v; }
   const o = AK_M ? akOv(AK_M) : {}; if (!(g in o)) return akG(g, v); return g==='akBWar' ? o[g]==='1' : o[g]===v; };
 const akOnFor = (id, g, v) => { const p = AK_M; AK_M = id; try { return akOn(g, v); } finally { AK_M = p; } };
-const akMoveOk = m => { const w = wepOf(S.wepSel); return !m.wep || !!(w && m.wep.includes(w[1])); };
+const akMoveOk0 = m => { if (m.heart) return S.acc_heart2===m.heart || S.acc_heart===m.heart; const w = wepOf(S.wepSel); return !m.wep || !!(w && m.wep.includes(w[1])); };
+let TS_BOW = false;   // 4人の合計で、魔法戦士が弓の特技を使っているとき（武器を選ばない特技も弓で）
+function akWep(m, fn){
+  if (!m || memJob()!=='mahosen' || m.hissatsu) return fn();
+  const b = wepOf(S.wepBow), w = wepOf(S.wepSel);
+  if (!b || (m.wep ? akMoveOk0(m) || !m.wep.includes(b[1]) : !TS_BOW || (w && w[1]==='弓'))) return fn();
+  const ks = ['wepSel', 'akKisho', ...[0,1,2].flatMap(n=>[`al_weapon_${n}_t`, `al_weapon_${n}_v`])], keep = Object.fromEntries(ks.map(k=>[k, S[k]]));
+  S.wepSel = S.wepBow; S.akKisho = S.akKishoB || '0'; [0,1,2].forEach(n=>{ S[`al_weapon_${n}_t`] = S[`al_bow_${n}_t`] || ''; S[`al_weapon_${n}_v`] = S[`al_bow_${n}_v`] || 0; });
+  try { return fn(); } finally { Object.assign(S, keep); }
+}
+const akMoveOk = m => akWep(m, ()=>akMoveOk0(m));
+function whipSwap(fn){
+  if (!wepOf(S.wepWhip)) return fn();
+  const ks = ['wepSel', 'akKisho', ...[0,1,2].flatMap(n=>[`al_weapon_${n}_t`, `al_weapon_${n}_v`])], keep = Object.fromEntries(ks.map(k=>[k, S[k]]));
+  S.wepSel = S.wepWhip; S.akKisho = S.akKishoW || '0'; [0,1,2].forEach(n=>{ S[`al_weapon_${n}_t`] = S[`al_whip_${n}_t`] || ''; S[`al_weapon_${n}_v`] = S[`al_whip_${n}_v`] || 0; });
+  try { return fn(); } finally { Object.assign(S, keep); }
+}
 let akTab = 'all';
 AK_MOVES.forEach(m=>{ CTRL['akO_'+m.id] = {kind:'hid', def:''}; S['akO_'+m.id] = ''; });
 // セクション02（4人の合計）：tsAll＝全員にかかるバフ・デバフ {grp:値}、tsM_人＝{mv:特技, ten:テンション, ov:{grp:値}}（JSON文字列・共通の保存）
@@ -2637,6 +2822,7 @@ function akDefNow(){
 }
 // 属性：（1＋装備の属性ダメージ）×（1−ドグドラの属性耐性＋耐性低下）（DQ10大辞典【属性】）。ダークフォース（闇＋土）は土で計算（ユーザー指定）
 function akElem(m){
+  if (m.summon) return null;   // パペットマジックは無属性（実測）
   const skill = m.id!=='normal', mu = atkMults(), res = num('dogRes')/100;
   const all = akOn('akBAll','l') ? 1 : akOn('akBAll','s') ? 0.5 : 0;
   const one = e => { const L = mu.el[e].filter(([,x])=>x.only!=='呪文' && (skill || !x.only));
@@ -2644,10 +2830,10 @@ function akElem(m){
     const f = Math.max(0, 1 - res + all + down);
     return {e, L, b, res, all, down, f, x:(1+b)*f}; };
   if (m.elem) return one(m.elem);
-  if (akOn('akBDark','1')) return one('土');
+  if (akOn('akBDark','1') && !m.summon) return one('土');
   return null;
 }
-function akCompute(m, noTen){ const p = AK_M; AK_M = m.id; try { return akCompute0(m, noTen); } finally { AK_M = p; } }
+function akCompute(m, noTen){ const p = AK_M; AK_M = m.id; try { return akWep(m, ()=>m.whip ? whipSwap(()=>akCompute0(m, noTen)) : akCompute0(m, noTen)); } finally { AK_M = p; } }
 function akCompute0(m, noTen){
   const A = akAtkNow(), D = akDefNow(), normal = m.id==='normal', skill = !normal, w = wepOf(S.wepSel);
   let ci = 0;
@@ -2660,6 +2846,12 @@ function akCompute0(m, noTen){
     // 大辞典【アヌビスアタック】：きようさ800で1500±25、きようさ1につき約0.71増える
     const x = statCalc('dex').total, [xS,xV] = K('きようさ', x); mid = 1500 + 0.71*(x-800); base = mid + 25; lo = mid - 25;
     sym = `(1500＋0.71×(${xS}−800)＋25)`; val = `(1500+0.71×(${xV}−800)+25)`;
+  } else if (m.kind==='puppet'){
+    // ユーザーの実測18回（きようさ＋おしゃれさ 630〜1537、パラディン・まもの使い・レンジャー）から、ツールで作った近似：
+    // ダメージ ≒ (きようさ＋おしゃれさ)×2.27（切片はほぼ0）。実測のゆれは ×2.14〜×2.38。守備力・ウォークライ・土属性は関係しない。被ダメージ上昇は乗る（約1.53倍）
+    const dx = statCalc('dex').total, ch = statCalc('cha').total, x = dx + ch, [xS,xV] = K('きようさ＋おしゃれさ', x);
+    base = x*2.38; mid = x*2.27; lo = x*2.14;
+    sym = `${xS}×2.38`; val = `${xV}×2.38`;
   } else if (m.kind==='energy'){
     // 大辞典【エナジーフォール】：消費MP×10。ゆれはない
     const x = statCalc('mp').total, [xS,xV] = K('最大MP', x); base = mid = lo = x*10;
@@ -2684,7 +2876,7 @@ function akCompute0(m, noTen){
   // 属性ダメージ（装備の属性強化）
   if (el && el.b){ const [s1,v1] = K(`${el.e}属性ダメージ`, d(el.b)); mul(`(1＋${s1})`, `(1+${v1})`); }
   // D：与ダメージ補正（系統特攻・全ての攻撃ダメージ・極意・ウォークライは足し算）
-  const mu = atkMults(), race = mu.race.reduce((a,[,x])=>a+x.v,0)/100, gk = m.gk ? num(m.gk)/100 : 0, war = akOn('akBWar','1') ? 0.5 : 0, sk = CTRL['akSk_'+m.id] ? num('akSk_'+m.id)/100 : 0;
+  const mu = atkMults(), race = m.summon ? 0 : mu.race.reduce((a,[,x])=>a+x.v,0)/100, gk = m.gk ? num(m.gk)/100 : 0, war = !m.summon && akOn('akBWar','1') ? 0.5 : 0, sk = CTRL['akSk_'+m.id] ? num('akSk_'+m.id)/100 : 0;
   { const t = [['ドラゴン系・全攻撃', race], [m.gk ? '極意' : '', gk], ['スキルの強化', sk], ['ウォークライ', war]].filter(x=>x[1]);
     if (t.length){ const ks = t.map(([n,v])=>K(n, d(v))); mul(`(1＋${ks.length>1?'('+ks.map(k=>k[0]).join('＋')+')':ks[0][0]})`, `(1+${ks.length>1?'('+ks.map(k=>k[1]).join('+')+')':ks[0][1]})`); } }
   // 通常攻撃だけの倍率：片手剣はドラゴン系に1.2倍、フォースは「こうげき」を1.1倍
@@ -2701,7 +2893,7 @@ function akCompute0(m, noTen){
     if (el.down){ const [a1,b1] = K('土耐性低下', d(el.down)); s2 += '＋'+a1; v2 += '+'+b1; }
     mul(`(${s2})`, `(${v2})`); }
   // G：特技のダメージ＋（1撃ごと）・真髄（テンション時・1撃目だけ）
-  const tk = skill ? atkFlat().skill.reduce((a,x)=>a+x[1],0) : 0, sz = m.sz && ta!==1 ? num(m.sz) : 0;
+  const tk = skill && !m.summon ? atkFlat().skill.reduce((a,x)=>a+x[1],0) : 0, sz = m.sz && ta!==1 ? num(m.sz) : 0;
   // テンションは1撃目だけに乗る（DQ10大辞典【ライガークラッシュ】「テンションの乗る初段」）
   const core = (a, b, bs=base) => Math.floor((bs*a + b) * (1+(el?el.b:0)) * (1+race+gk+sk+war) * ex * (1+hit+saika) * (el?el.f:1) + 1e-6);
   if (tk){ const [s1,v1] = K('特技のダメージ＋', tk); sym = `⌊${sym}⌋＋${s1}`; val = `⌊${val}⌋+${v1}`; }
@@ -2720,7 +2912,7 @@ function akResHTML(r){
   const per = perOf(r.lo, r), perAv = perOf(r.av, r.av);
   const atkBd = `攻撃力 ${fmt(r.A.total)} ＝ <span class="nw">設定の攻撃力 ${fmt(r.A.base)}</span>${r.A.r ? `＋<wbr><span class="nw">（ちから・武器・アクセの攻撃力 ${fmt(r.A.up)}）</span><wbr><span class="nw">×${Math.round(r.A.r*100)}%</span><wbr><span class="nw">（こうげき力上昇）</span>` : ''}${r.A.add ? `＋<wbr><span class="nw">${r.A.add}（こうげき力加算）</span>` : ''}`;
   const defBd = r.m.kind==='god' || r.m.hissatsu ? `守備力：${r.m.name}は守備力を使いません` : `守備力 ${fmt(r.D.total)} ＝ <span class="nw">ドグドラ ${fmt(r.D.d0)}</span>${r.D.z ? '（しゅび力ゼロ）' : r.D.r ? `<span class="nw">×（1−${Math.round(r.D.r*100)}%）（しゅび力低下）</span>` : ''}`;
-  const elBd = r.el ? `属性：${r.el.e}${r.m.elem ? '' : '（ダークフォース）'}${r.el.L.length ? `・装備の${r.el.e}属性ダメージ ${r.el.L.map(([n,x])=>`<span class="nw">${n} ${x.v}%</span>`).join('＋<wbr>')}` : ''}` : '属性：なし（武器に属性がないので無属性。属性耐性・耐性低下は効きません）';
+  const elBd = r.el ? `属性：${r.el.e}${r.m.elem ? '' : '（ダークフォース）'}${r.el.L.length ? `・装備の${r.el.e}属性ダメージ ${r.el.L.map(([n,x])=>`<span class="nw">${n} ${x.v}%</span>`).join('＋<wbr>')}` : ''}` : (r.m.summon ? '属性：無属性（実測）。属性耐性・耐性低下は効きません' : '属性：なし（武器に属性がないので無属性。属性耐性・耐性低下は効きません）');
   return `<div class="stats"><div>
       <div class="sub">合計ダメージ（最小〜最大・${r.hits}回）</div>
       <div class="big">${r.lo.total===r.total ? fmt(r.total) : `<span class="nw">${fmt(r.lo.total)}〜</span><wbr><span class="nw">${fmt(r.total)}</span>`}<small> ダメージ</small></div>
@@ -2736,17 +2928,20 @@ function akResHTML(r){
     </div></div>
     <div class="formula"><div class="fl">計算式（最大・${r.ta!==1 ? '1撃目' : '1回あたり'}）</div><div class="fsym">${brk(r.sym)}</div><div class="fval">${brk(r.val)}</div>${r.cap && r.h1===akCap(r.m) ? `<b>= ${fmt(r.h1)}</b>（上限）` : `<b>= ${fmt(r.h1 - r.sz)}</b>${r.sz ? `　＋ 真髄 ${r.sz} = <b>${fmt(r.h1)}</b>` : ''}`}${r.hits>1 ? (r.h1!==r.hn ? `<br>2撃目以降はテンションなしで ${fmt(r.hn)}　→　${fmt(r.h1)} ＋ ${fmt(r.hn)} × ${r.hits-1}回 = <b>${fmt(r.total)}</b>` : `　× ${r.hits}回 = <b>${fmt(r.total)}</b>`) : ''}
       <div class="bd akbd">${r.m.hissatsu ? `攻撃力：${r.m.name}は攻撃力を使いません` : atkBd}<br>${defBd}<br>${elBd}</div>
-      <div class="fn">${r.cap}式は最大のとき。${r.m.kind==='god' ? '最小・平均は815を785・800にした値です。' : r.m.kind==='anubis' ? '最小・平均は＋25を−25・0にした値です。' : r.m.kind==='energy' ? 'ゆれはありません。' : '最小・平均は「×17/16＋1」を「×15/16−1」「×1」にした値です（ダメージのゆれ）。'}${r.m.noTen ? 'アヌビスアタックにはテンションが乗りません。' : ''}同じ色の帯どうしが対応しています。小数点以下は切り捨て。${r.hits>1 && r.ta!==1 ? 'テンションは1撃目だけに乗ります。' : ''}${r.m.sz && r.ta===1 ? '真髄はテンションがあるときだけ足します。' : ''}</div></div>`;
+      <div class="fn">${r.cap}式は最大のとき。${r.m.kind==='god' ? '最小・平均は815を785・800にした値です。' : r.m.kind==='anubis' ? '最小・平均は＋25を−25・0にした値です。' : r.m.kind==='energy' ? 'ゆれはありません。' : r.m.kind==='puppet' ? '<b>この式は公式のものではなく、このツールで作った近似式です。</b><ul class="fnlist"><li>もとにしたもの：実測18回（きようさ＋おしゃれさが<span class="nw">630〜1537</span>、パラディン・まもの使い・レンジャー）と極限攻略ブログの測定2点</li><li>ダメージ ≒ <span class="nw">（きようさ＋おしゃれさ）×2.27</span>（切片はほぼ0）。ゆれは実測の幅の <span class="nw">×2.14〜×2.38</span></li><li>関係しない（実測）：守備力（守備562と58の相手で同じくらい）・ウォークライ（ありなしで同じくらい）・テンション（使っても減らない）</li><li>属性：無属性（土に完全耐性のスコルパイドⅢにふつうに入る）</li><li>乗る：被ダメージ上昇（約1.53倍・1回で確認）。災禍の陣は乗る扱い（未確認）</li><li>乗らない扱い：特技のダメージ＋・武器やアクセの系統特攻・全ての攻撃ダメージ＋（未確認）</li></ul>' : '最小・平均は「×17/16＋1」を「×15/16−1」「×1」にした値です（ダメージのゆれ）。'}${r.m.noTen ? `${r.m.name}にはテンションが乗りません。` : ''}同じ色の帯どうしが対応しています。小数点以下は切り捨て。${r.hits>1 && r.ta!==1 ? 'テンションは1撃目だけに乗ります。' : ''}${r.m.sz && r.ta===1 ? '真髄はテンションがあるときだけ足します。' : ''}</div></div>`;
 }
 function akGroups(m){
   const g = [];
+  // 武器と輝晶効果（STEP 01の装備と連動）。必殺技は攻撃力を使わないので輝晶効果は出さない
+  g.push(m.whip ? ['ムチ（持ち替え）', ['wepWhip']] : ['武器', m.hissatsu ? ['wepSel'] : ['wepSel','akKisho']]);
+  if (m.wep && m.wep.includes('弓') && m.jobs.includes('mahosen')) g.push(['弓（魔法戦士の持ち替え）', ['wepBow','akKishoB']]);
   if (m.gk) g.push(['宝珠', [m.gk, ...(m.sz ? [m.sz] : [])]]);
   // 180・200スキルの「○○の強化」（DQ10大辞典の各スキルライン）。極意と同じく与ダメージ補正に足す（仮定）。攻撃力+10などの選択肢とは同時に取れない
   if (CTRL['akSk_'+m.id]) g.push([`180・200スキル${cite(m.id==='beast' ? 'dicMamoMaster' : m.id==='fushi'||m.id==='haya' ? 'dicKatate' : m.id==='shine'||m.id==='sun' ? 'dicYumi' : 'dicTsume')}`, ['akSk_'+m.id]]);
   if (!m.noTen) g.push(['テンション', ['akTen']]);
-  if (m.stat) g.push([m.kind==='anubis' ? 'きようさ' : '最大MP', [`#statnote:${m.kind==='anubis' ? 'dex' : 'mp'}`]]);
-  if (m.id!=='normal') g.push(['特技のダメージ＋', ['seiMu','akTkJob']]);
-  g.push([`ドグドラ${cite('ikeDog,toraDog')}`, [...(m.kind!=='god' && !m.hissatsu ? ['dogDef'] : []), 'dogRes']]);
+  if (m.stat) g.push([m.kind==='puppet' ? 'きようさ＋おしゃれさ' : m.kind==='anubis' ? 'きようさ' : '最大MP', m.kind==='puppet' ? ['#statnote:puppet', 'akDexDirect', 'akChaDirect'] : [`#statnote:${m.stat}`, m.stat==='mp' ? 'akMpDirect' : 'akDexDirect']]);
+  if (m.id!=='normal' && !m.summon) g.push(['特技のダメージ＋', ['seiMu','akTkJob']]);
+  if (!m.summon) g.push([`ドグドラ${cite('ikeDog,toraDog')}`, [...(m.kind!=='god' && !m.hissatsu ? ['dogDef'] : []), 'dogRes']]);   // 召喚技は守備力・属性に関係しない
   return g;
 }
 // タブ（付箋）の色：一覧は紫、特技は順に色を変える
@@ -2771,12 +2966,14 @@ document.addEventListener('click', e=>{ const b = e.target.closest('[data-grp]')
   if (!id){ S[g] = akG(g, v) ? (AKB_OFF[g] ?? '') : v; update(); return; }
   const nv = akOnFor(id, g, v) ? (AKB_OFF[g] ?? '') : v, o = akOv(id);
   if (nv===akGEff(g)) delete o[g]; else o[g] = nv;
-  S['akO_'+id] = Object.keys(o).length ? JSON.stringify(o) : ''; update(); });
+  S['akO_'+id] = Object.keys(o).length || AK_DEF_OV[id] ? JSON.stringify(o) : ''; update(); });
 document.addEventListener('click', e=>{ const b = e.target.closest('[data-akreset]'); if (!b) return; S['akO_'+b.dataset.akreset] = ''; update(); });
 // オンになっているバフ・デバフのアイコン（一覧用）
 // 攻撃力・守備力を使わない特技（必殺技は両方、ゴッドスマッシュは守備力）では、それに関わるバフ・デバフを出さない
 const akRel = (id, b) => { const m = AK_MOVES.find(x=>x.id===id) || {};
   if (m.hissatsu && ['akBAtk','akBAdd','akBDef'].includes(b.grp)) return false;
+  // パペットマン召喚：土に完全耐性のスコルパイドⅢにふつうに入る（ユーザーの実測）ので土属性ではない→属性の耐性低下は関係しない扱い
+  if (m.summon && ['akBDark','akBWar','akBEarth','akBAll'].includes(b.grp)) return false;
   return !(m.kind==='god' && b.grp==='akBDef'); };
 const akIcons = id => window.BUFFS ? BUFFS.filter(b=>akRel(id, b) && akOnFor(id, b.grp, b.val)).map(b=>buffIcon(b)).join('') : '';
 // ===== セクション02：4人の合計 =====
@@ -2789,23 +2986,39 @@ function akAs(id, fn){
   try { return fn(); } finally { Object.assign(S, keep); curProfile = cp; }
 }
 // 職業ごとに並べる特技（ユーザー指定の並び）。魔法戦士は武器で分ける。はじめからオンの特技
-const TS_LAYOUT = {mamono:[['', ['liger','beast','god']]], ranger:[['', ['summer','liger','god','anubis']]], mahosen:[['弓', ['shine','sun']], ['片手剣', ['fushi','haya']], ['必殺技', ['energy']]]};
+const TS_LAYOUT = {mamono:[['', ['liger','beast','god','puppet']]], ranger:[['', ['summer','liger','god','anubis']]], mahosen:[['弓', ['shine','sun']], ['片手剣', ['fushi','haya']], ['フォース', ['fb']], ['必殺技', ['energy']]]};
 const TS_DEF_ON = ['liger','beast','summer'];
 // その人の特技ごとの設定：tsM_人＝{sel:{特技:{on, ten, ov:{grp:値}}}}
 const tsSel = id => { const o = tsJ('tsM_'+id); return o.sel && typeof o.sel==='object' ? o.sel : {}; };
 const tsEnt = (id, mv) => { const e = tsSel(id)[mv]; return e && typeof e==='object' ? e : {}; };
 const tsIsOn = (id, mv) => { const e = tsEnt(id, mv); return 'on' in e ? !!e.on : TS_DEF_ON.includes(mv); };
-const tsPut = (id, mv, f) => { const sel = tsSel(id), e = sel[mv] && typeof sel[mv]==='object' ? sel[mv] : {}; f(e); sel[mv] = e; tsSet('tsM_'+id, {sel}); };
+const tsPut = (id, mv, f) => { const sel = tsSel(id), e = sel[mv] && typeof sel[mv]==='object' ? sel[mv] : {}; f(e); sel[mv] = e; tsSet('tsM_'+id, {...tsJ('tsM_'+id), sel}); };
+// 4人の合計に入れるか（職ごとのオン／オフ）
+const tsMemOn = id => !tsJ('tsM_'+id).off;
 const tsMvs = mem => (TS_LAYOUT[mem.job] || []).flatMap(([,L])=>L);
 // その人のその特技（テンション・バフ・デバフ込み）で fn(特技, 今の武器で使えるか, 設定) を実行
 function tsRun(mem, mv, fn, ovOverride){
   const st = tsEnt(mem.id, mv), m = AK_MOVES.find(x=>x.id===mv);
-  return akAs(mem.id, ()=>{ const ok = akMoveOk(m);
-    const px = AK_X, pt = S.akTen; AK_X = {glob:tsJ('tsAll'), ov:ovOverride || (st.ov && typeof st.ov==='object' ? st.ov : {})}; S.akTen = st.ten || '0';
-    try { return fn(m, ok, st); } finally { AK_X = px; S.akTen = pt; } });
+  return akAs(mem.id, ()=>{ const pb = TS_BOW; TS_BOW = mem.job==='mahosen' && tsMvs(mem).some(x=>tsIsOn(mem.id, x) && ((AK_MOVES.find(y=>y.id===x)||{}).wep||[]).includes('弓'));
+    try { const ok = akMoveOk(m);
+    const px = AK_X, pt = S.akTen; AK_X = {glob:tsJ('tsAll'), ov:ovOverride || tsOvOf(st, mv)}; S.akTen = st.ten || '0';
+    try { return fn(m, ok, st); } finally { AK_X = px; S.akTen = pt; } } finally { TS_BOW = pb; } });
 }
 const tsAt = s => s.split(':');
+document.addEventListener('change', e=>{ const ki = e.target.dataset.tskisho; if (!ki) return;
+  const kk = e.target.dataset.tskk==='akKishoB' ? 'akKishoB' : 'akKisho';
+  if (ki===curProfile){ S[kk] = e.target.value; syncKey(kk); } else PROFILE_VALS[ki][kk] = e.target.value;
+  update(); });
+document.addEventListener('change', e=>{ const mi = e.target.dataset.tsmem; if (!mi) return; tsSet('tsM_'+mi, {...tsJ('tsM_'+mi), off:!e.target.checked}); update(); });
+// 同時に使えない特技のまとまり（魔法戦士は弓と片手剣を持ち替えられないので、どちらか一方だけ）
+const TS_EXCL = {mahosen:['弓', '片手剣']};
+function tsExclude(mem, mv){
+  const ex = TS_EXCL[mem.job]; if (!ex) return;
+  const L = TS_LAYOUT[mem.job], g = L.find(([gn, M])=>M.includes(mv)); if (!g || !ex.includes(g[0])) return;
+  L.filter(([gn])=>ex.includes(gn) && gn!==g[0]).forEach(([, M])=>M.forEach(x=>{ if (tsIsOn(mem.id, x)) tsPut(mem.id, x, y=>{ y.on = false; }); }));
+}
 document.addEventListener('change', e=>{ const t = e.target, on = t.dataset.tson, tn = t.dataset.tsten; if (!on && !tn) return;
+  if (on && t.checked){ const [i0, m0] = on.split(':'); tsExclude(MEMBERS.find(x=>x.id===i0), m0); }
   const [id, mv] = tsAt(on || tn); tsPut(id, mv, x=>{ if (on) x.on = t.checked; else x.ten = t.value; }); update(); });
 document.addEventListener('click', e=>{
   const b = e.target.closest('[data-ts]'); if (!b) return;
@@ -2816,7 +3029,7 @@ document.addEventListener('click', e=>{
   const [id, mv] = tsAt(who), mem = MEMBERS.find(x=>x.id===id);
   const on = tsRun(mem, mv, ()=>akOn(g, v)), nv = on ? (AKB_OFF[g] ?? '') : v;
   const gEff = tsRun(mem, mv, ()=>g==='akBWar' ? (akOn(g, '1') ? '1' : '0') : String(g in AK_X.glob ? AK_X.glob[g] : CTRL[g].def), {});
-  tsPut(id, mv, x=>{ const ov = x.ov && typeof x.ov==='object' ? x.ov : {}; if (nv===gEff) delete ov[g]; else ov[g] = nv; x.ov = ov; }); update(); });
+  tsPut(id, mv, x=>{ const ov = tsOvOf(x, mv); if (nv===gEff) delete ov[g]; else ov[g] = nv; x.ov = ov; }); update(); });
 function tsUpdate(){
   if (!window.BUFFS) return;
   const tenSel = (key, m, st) => m.noTen ? '<span class="tsnt">テンションは乗らない</span>' : `<select data-tsten="${key}" aria-label="テンション">${CTRL.akTen.opts.map(([v])=>`<option value="${v}"${String(st.ten||'0')===v ? ' selected' : ''}>${v==='0' ? 'テンションなし' : 'テンション '+v}</option>`).join('')}</select>`;
@@ -2824,7 +3037,8 @@ function tsUpdate(){
   $('tsMoves').innerHTML = MEMBERS.map(mem=>{ const w = akAs(mem.id, ()=>wepOf(S.wepSel));
     const grp = (TS_LAYOUT[mem.job] || []).map(([gn, L])=>`<div class="tsg">${gn ? `<div class="tsgh">${gn}</div>` : ''}${L.map(mv=>tsRun(mem, mv, (m, ok, st)=>{ const on = tsIsOn(mem.id, mv), key = mem.id+':'+mv;
         return `<div class="tsl${on ? ' on' : ''}"><label><input type="checkbox" data-tson="${key}"${on ? ' checked' : ''}><span>${m.name}</span></label>${on ? tenSel(key, m, st) : ''}${on && !ok ? `<small class="tsng">${m.wep.join('・')}を装備していないので数えません</small>` : ''}</div>`; })).join('')}</div>`).join('');
-    return `<div class="tsm" style="--mc:var(${mem.col})"><b>${mem.name}<small>${w ? w[2] : '武器未選択'}</small></b><div class="tsgs">${grp}</div></div>`; }).join('');
+    const wb = mem.job==='mahosen' ? akAs(mem.id, ()=>wepOf(S.wepBow)) : null;
+    return `<div class="tsm" style="--mc:var(${mem.col})"><b>${mem.name}<small>${w ? w[2] : '武器未選択'}${wb ? `・${wb[2]}` : ''}</small></b><div class="tsgs">${grp}</div></div>`; }).join('');
   // 2. 全員にかかるバフ・デバフ
   { const a = tsJ('tsAll'), p = AK_X; AK_X = {glob:a, ov:{}};
     try { $('tsBuffs').innerHTML = BUFFS.map(b=>buffBadge(b, akOn(b.grp, b.val)).replace('data-grp=', 'data-ts="all" data-grp=')).join(''); } finally { AK_X = p; } }
@@ -2832,39 +3046,49 @@ function tsUpdate(){
   const rg = (x, y) => x===y ? fmt(x) : `<span class="nw">${fmt(x)}〜</span><wbr><span class="nw">${fmt(y)}</span>`;
   let lo = 0, hi = 0, av = 0;
   const rows = MEMBERS.map(mem=>{ let slo = 0, shi = 0, sav = 0, cnt = 0, first = true;
+    const kw = akAs(mem.id, ()=>{ const w = wepOf(S.wepSel), b = mem.job==='mahosen' ? wepOf(S.wepBow) : null;
+      const bowOn = b && (!w || w[1]!=='弓') && tsMvs(mem).some(mv=>tsIsOn(mem.id, mv) && (AK_MOVES.find(x=>x.id===mv).wep||[]).includes('弓'));
+      return bowOn ? {w:b, lv:S.akKishoB||'0', key:'akKishoB'} : w ? {w, lv:S.akKisho||'0', key:'akKisho'} : null; });
+    const ksel = kw ? `<label class="tskisho"><span>${kw.w[2]}・輝晶効果</span><select data-tskisho="${mem.id}" data-tskk="${kw.key}" aria-label="${mem.name}の輝晶効果">${KISHO_ATK.map((v,l)=>`<option value="${l}"${String(l)===String(kw.lv) ? ' selected' : ''}>${l ? `Lv${l}（攻+${v + (kw.w[3]>=115 ? 1 : 0)}）` : 'なし'}</option>`).join('')}</select></label>` : '<small>武器未選択</small>';
+    const mon = tsMemOn(mem.id), chk = `<label class="tsmchk"><input type="checkbox" data-tsmem="${mem.id}"${mon ? ' checked' : ''} aria-label="${mem.name}を合計に入れる">${mem.name}</label>${ksel}`;
+    if (!mon) return `<tbody class="tsgrp tsoff" style="--mc:var(${mem.col})"><tr class="tsmem"><td colspan="4">${chk}<small>合計に入れない</small></td></tr></tbody>`;
     const rr = tsMvs(mem).filter(mv=>tsIsOn(mem.id, mv)).map(mv=>tsRun(mem, mv, (m, ok, st)=>{
       const tn = st.ten && st.ten!=='0' && !m.noTen ? `<small class="tsten">テンション${st.ten}</small>` : '';
       const who = `<td class="mvn">${m.name}${tn}</td>`;
       if (!ok) return `<tr>${who}<td colspan="3" class="sub">${m.wep.join('・')}を装備していないので数えません</td></tr>`;
-      const r = akCompute(m), ov = st.ov && typeof st.ov==='object' ? st.ov : {};
+      const r = akCompute(m), ov = tsOvOf(st, mv);
       slo += r.lo.total; shi += r.total; sav += r.av.total; cnt++;
       const icons = BUFFS.filter(b=>akRel(m.id, b)).map(b=>buffBadge(b, akOn(b.grp, b.val), 'x', b.grp in ov).replace('data-akm="x"', `data-ts="${mem.id}:${mv}"`)).join('');
       const rs = Object.keys(ov).length ? `<button type="button" class="akreset" data-ts="reset:${mem.id}:${mv}">全員の設定に戻す</button>` : '';
       return `<tr>${who}<td><div class="akbf">${icons}</div>${rs}</td><td class="tot">${rg(r.lo.total, r.total)}</td><td class="tot">${fmt(r.av.total)}</td></tr>`; }));
     lo += slo; hi += shi; av += sav;
-    const head = `<tr class="tsmem" style="--mc:var(${mem.col})"><td colspan="4">${mem.name}${rr.length ? '' : '<small>特技を使わない</small>'}</td></tr>`;
+    const head = `<tr class="tsmem" style="--mc:var(${mem.col})"><td colspan="4">${chk}${rr.length ? '' : '<small>特技を使わない</small>'}</td></tr>`;
     return `<tbody class="tsgrp" style="--mc:var(${mem.col})">${head}${rr.join('')}${cnt>1 ? `<tr class="tssub"><td class="mvn">小計</td><td></td><td class="tot">${rg(slo, shi)}</td><td class="tot">${fmt(sav)}</td></tr>` : ''}</tbody>`; }).join('');
   const pc = t => `${Math.round(t/DOG_HP*1000)/10}%`, n = av ? Math.ceil(DOG_HP/av) : 0;
-  $('tsTable').innerHTML = `<div style="overflow-x:auto"><table class="res tstbl"><thead><tr><th>人・特技</th><th>バフ・デバフ</th><th>最小〜最大</th><th>平均</th></tr></thead>${rows}
-    <tfoot><tr><td>4人の合計</td><td></td><td class="tot">${rg(lo, hi)}</td><td class="tot">${fmt(av)}</td></tr></tfoot></table></div>
+  $('tsTable').innerHTML = `<div style="overflow-x:auto"><table class="res tstbl"><thead><tr><th>職業・特技</th><th>バフ・デバフ</th><th>最小〜最大</th><th>平均</th></tr></thead>${rows}
+    <tfoot><tr><td>${MEMBERS.every(m=>tsMemOn(m.id)) ? '4人の合計' : `合計（${MEMBERS.filter(m=>tsMemOn(m.id)).length}人）`}</td><td></td><td class="tot">${rg(lo, hi)}</td><td class="tot">${fmt(av)}</td></tr></tfoot></table></div>
     <div class="tssum">ドグドラのHP（約${fmt(DOG_HP)}）に対して 平均 <b>${pc(av)}</b>（最大 ${pc(hi)}）。${av ? (av >= DOG_HP ? '1巡で倒しきれます（平均）' : `平均なら<b>${n}</b>巡で倒せます`) : ''}</div>`;
 }
 function akUpdate(){
   { const L = lkCalc(), pc = x => (x*100).toFixed(1) + '%';
+    { const has = L.fr.length, pcs = x => (x*100).toFixed(1);
+      const cell = (t, c) => `<div><div class="sub">${t}</div><div class="big">${pcs(c.atk)}<small> %</small></div><div class="sub">${L.hits>1 ? `1撃 ${pc(c.hit)}・` : ''}付与率 ${pc(c.s)}</div></div>`;
+      $('lkResMeta').textContent = `通常攻撃1回${L.hits>1 ? '（ムチ：2撃とも判定）' : '（1撃目だけ判定）'}・ドグドラ相手`;
+      $('lkStats').innerHTML = has ? cell('魔導の書なし', L.a) + cell('魔導の書あり', L.b) : '<div><div class="sub">結果</div><div class="big">—</div><div class="sub">装備に「攻撃時○%でルカニ」がありません</div></div>'; }
     $('lkSum').innerHTML = L.fr.length ? `<span>攻撃時ルカニが入る確率<small>（通常攻撃1回）</small></span><span>魔導の書なし <b>${pc(L.a.atk)}</b></span><span>魔導の書あり <b>${pc(L.b.atk)}</b></span>` : '<span>装備に「攻撃時○%でルカニ」がありません</span>'; }
   const j = memJob(), mem = (()=>{ try { return MEMBERS.find(x=>x.id===curProfile) || null; } catch(e){ return null; } })(), w = wepOf(S.wepSel);
-  $('akWho').innerHTML = mem ? `STEP 01で選んでいる人：<b>${mem.name}</b>（武器：${w ? `${w[2]}（${w[1]}）` : 'なし'}）。ほかの人はSTEP 01のタブで切り替えます` : '';
+  $('akWho').innerHTML = mem ? `STEP 01で選んでいる職業：<b>${mem.name}</b>（武器：${w ? `${w[2]}（${w[1]}）` : 'なし'}）。ほかの職業はSTEP 01のタブで切り替えます` : '';
   if (window.BUFFS){ $('buffList').innerHTML = BUFFS.map(b=>buffBadge(b, akG(b.grp, b.val))).join('');
     AK_MOVES.forEach(m=>{ const o = akOv(m.id);
       $('akbf_'+m.id).innerHTML = BUFFS.filter(b=>akRel(m.id, b)).map(b=>buffBadge(b, akOnFor(m.id, b.grp, b.val), m.id, b.grp in o)).join('');
-      $('akrs_'+m.id).innerHTML = Object.keys(o).length ? `<button type="button" class="akreset" data-akreset="${m.id}">全体の設定に戻す</button>` : ''; }); }
+      $('akrs_'+m.id).innerHTML = akOvChanged(m.id, o) ? `<button type="button" class="akreset" data-akreset="${m.id}">${AK_DEF_OV[m.id] ? '最初の設定に戻す' : '全体の設定に戻す'}</button>` : ''; }); }
   $('tenBtns').innerHTML = CTRL.akTen.opts.map(([v])=>{ const t = TENSION[v];
     return `<button type="button" class="tenbtn" data-ten="${v}" aria-pressed="${String(S.akTen)===v}"><b>${v==='0' ? 'なし' : v}</b><small>${v==='0' ? '×1' : `×${t[0]}＋${t[1]}`}</small></button>`; }).join('');
   const ms = AK_MOVES.filter(m=>m.jobs.includes(j)), rs = [];
   AK_MOVES.forEach(m=>{
     const tab = $('akTabs').querySelector(`[data-aktab="${m.id}"]`), show = ms.includes(m);
     tab.hidden = !show; if (!show) return;
-    if (!akMoveOk(m)){ $('res_ak_'+m.id).innerHTML = `<div class="aknone">${m.wep.join('・')}を装備しているときの特技です（今の武器：${w ? w[1] : 'なし'}）。STEP 01の「装備」で武器を選んでください</div>`; $('akdmg_'+m.id).textContent = '—'; return; }
+    if (!akMoveOk(m)){ $('res_ak_'+m.id).innerHTML = m.heart ? `<div class="aknone">パペットマンのこころを装備しているときに使えます。STEP 01の「装備」のまもののこころで選んでください</div>` : `<div class="aknone">${m.wep.join('・')}を装備しているときの特技です（今の武器：${w ? w[1] : 'なし'}）。STEP 01の「装備」で武器を選んでください</div>`; $('akdmg_'+m.id).textContent = '—'; return; }
     const r = akCompute(m); rs.push(r);
     $('res_ak_'+m.id).innerHTML = akResHTML(r);
     $('akdmg_'+m.id).textContent = fmt(r.total) + (r.hits>1 && r.h1===r.hn ? `（${fmt(r.hn)}×${r.hits}）` : '');
@@ -2905,7 +3129,7 @@ function keepHeight(el, fn){ const h = el.offsetHeight; fn(); el.style.minHeight
 function openTab(id){ keepHeight($('panels'), ()=>openTab0(id)); }
 function openTab0(id){
   $('tabs').querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===id));
-  document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id!=='panel_'+id);
+  document.querySelectorAll('#panels .panel').forEach(p=>p.hidden = p.id!=='panel_'+id);
   const t = TABS.find(x=>x.id===id); $('panels').style.setProperty('--tc', `var(--${(t && t.type) || 'accent'})`);
   try{ localStorage.setItem('dogdora-tab', id); }catch(e){}
 }
@@ -2942,9 +3166,15 @@ function update(){
   $('defTotal').innerHTML = defTotalHTML();
   { const w = wepOf(S.wepSel), add = w && w[3]>=115 ? 1 : 0;
     document.querySelectorAll('[data-key="akKisho"]').forEach(sel=>{ [...sel.options].forEach((o,l)=>{ o.textContent = l ? `Lv${l}（攻+${KISHO_ATK[l]+add}）` : 'なし'; }); sel.value = S.akKisho||'0'; sel.disabled = !w; }); }
+  { const j = JOBS.find(x=>x[0]===memJob()); document.querySelectorAll('[data-key="akJob"] option[value="auto"]').forEach(o=>o.textContent = j ? `${j[1]} Lv${j[2]}（ちから ${ATK_BASE[j[0]]}）` : '選択中の職業（自動）'); }
+  { const jb = jobOf(memJob()); document.querySelectorAll('[data-memjobname]').forEach(o=>o.textContent = jb ? jb[1] : '選択中の職業'); }
   $('atkTotal').innerHTML = atkTotalHTML();
   { const j = memJob(); Object.keys(CTRL).filter(k=>k.startsWith('akSk_')).forEach(k=>{ const m = AK_MOVES.find(x=>'akSk_'+x.id===k);
-      document.querySelectorAll(`#settingsAtk [data-wrap="${k}"]`).forEach(w=>w.classList.toggle('hide', !!j && !!m && !m.jobs.includes(j))); }); }
+      document.querySelectorAll(`#memEquip [data-wrap="${k}"]`).forEach(w=>w.classList.toggle('hide', !!j && !!m && !m.jobs.includes(j))); }); }
+  { const b = wepOf(S.wepBow), add = b && b[3]>=115 ? 1 : 0;
+    document.querySelectorAll('[data-key="akKishoB"]').forEach(sel=>{ [...sel.options].forEach((o,l)=>{ o.textContent = l ? `Lv${l}（攻+${KISHO_ATK[l]+add}）` : 'なし'; }); sel.value = S.akKishoB||'0'; sel.disabled = !b; });
+    const mh = memJob()==='mahosen'; ['wepBow','akKishoB'].forEach(k=>document.querySelectorAll(`[data-wrap="${k}"]`).forEach(w=>w.classList.toggle('hide', !mh)));
+    document.querySelectorAll('[data-wrap="wepBow"]').forEach(w=>{ const g = w.closest('.grp'); if (g) g.classList.toggle('hide', !mh); }); }
   { const j = memJob(); GOKUI.forEach(g=>document.querySelectorAll(`[data-wrap="${g[0]}"]`).forEach(w=>w.classList.toggle('hide', !!j && !g[5].includes(j)))); }
   document.querySelectorAll('[data-atksum]').forEach(o=>{ const a = atkFlat(), f = L => L.length ? `+${L.reduce((x,y)=>x+y[1],0)}（${L.map(([n,v])=>n+' '+v).join('・')}）` : '+0';
     o.innerHTML = `特技のダメージ ${f(a.skill)}<br>呪文のダメージ ${f(a.spell)}`; });
@@ -2952,7 +3182,7 @@ function update(){
   { const ad = S.akMode==='direct';
     AK_KEYS.forEach(k=>{ if (k==='akMode' || k==='#akout' || k.startsWith('#h') || k==='#end2') return;
       document.querySelectorAll(`[data-wrap="${k}"]`).forEach(w=>w.classList.toggle('hide', k==='akDirect' ? !ad : ad || (k==='akBase' && S.akJob!=='manual'))); });
-    document.querySelectorAll('main[data-page="atk"] .kgrp[data-wrap^="#h:"]').forEach(w=>w.classList.toggle('hide', ad));
+    document.querySelectorAll('main[data-page="atk"] .sbox:not(.skl) .kgrp[data-wrap^="#h:"]').forEach(w=>w.classList.toggle('hide', ad));
     document.querySelectorAll('[data-akpsum]').forEach(o=>o.textContent = `パッシブの合計：ちから +${atkPassiveSum()}`);
     const c = atkCalc();
     document.querySelectorAll('[data-akwep]').forEach(o=>o.innerHTML = c.w
@@ -2961,13 +3191,15 @@ function update(){
     document.querySelectorAll('[data-akout]').forEach(o=>o.innerHTML = atkOutHTML()); }
   document.querySelectorAll('[data-tkout]').forEach(o=>o.innerHTML = tkOutHTML());
   document.querySelectorAll('[data-statout]').forEach(o=>o.innerHTML = o.classList.contains('statnote') ? statOutHTML(o.dataset.statout) + '<div class="sub">STEP 01の「必殺技のステータス」で変えられます</div>' : statOutHTML(o.dataset.statout));
-  { const j = memJob(), sh = {'#h:きようさ（アヌビスアタック）':j==='ranger', '#h:最大MP（エナジーフォール）':j==='mahosen'};
+  { const j = memJob(), sh = {'#h:きようさ（アヌビスアタック）':j==='ranger', '#h:最大MP（エナジーフォール）':j==='mahosen', '#h:きようさ・おしゃれさ（パペットマン召喚）':j==='mamono'};
     Object.entries(sh).forEach(([k,on])=>document.querySelectorAll(`[data-wrap="${k}"]`).forEach(w=>w.classList.toggle('hide', !on)));
-    document.querySelectorAll('[data-statout="dex"]').forEach(o=>{ const b = o.closest('.sbox'); if (b) b.classList.toggle('hide', j!=='ranger' && j!=='mahosen'); }); }
+    document.querySelectorAll('[data-statout="dex"]').forEach(o=>{ const b = o.closest('.sbox'); if (b) b.classList.toggle('hide', !['ranger','mahosen','mamono'].includes(j)); }); }
   document.querySelectorAll('[data-lkside]').forEach(o=>o.innerHTML = lkSideHTML());
   document.querySelectorAll('[data-wrap="#lkwhip"]').forEach(w=>w.classList.toggle('hide', !lkWhip()));
-  document.querySelectorAll('[data-lkeqname]').forEach(o=>{ const slot = o.dataset.lkeqname, x = slot==='weapon' ? wepOf(S.wepSel) : slot==='arm' ? setOf(S.eqp_3) : slot==='bodyU' ? setOf(S.eqp_1) : accOf(S.acc_waist);
+  document.querySelectorAll('[data-lkeqname]').forEach(o=>{ const slot = o.dataset.lkeqname, x = slot==='whip' ? wepOf(S.wepWhip) : slot==='weapon' ? wepOf(S.wepSel) : slot==='arm' ? setOf(S.eqp_3) : slot==='bodyU' ? setOf(S.eqp_1) : accOf(S.acc_waist);
+    if (slot==='whip'){ o.innerHTML = x ? x[5].map(t=>`<span class="fxtag">${t}</span>`).join('') : '<small>ムチを選ぶと基礎効果を自動で使います</small>'; return; }
     o.innerHTML = (x ? `<span class="nw">${x[2]}</span>` : '<span class="nw">未選択</span><small>STEP 01で選ぶ</small>') + (x && slot==='weapon' && lkWhip() ? '<small>ムチの欄を使うので、武器の錬金は数えません</small>' : ''); });
+  { const wh = !!wepOf(S.wepWhip); document.querySelectorAll('[data-lkwbrow],[data-lkwbnote]').forEach(e=>e.hidden = wh); }
   document.querySelectorAll('[data-wrap="lkClaw"]').forEach(w=>{ w.classList.toggle('hide', !isRanger()); w.classList.toggle('off', !lkClawOn() && !!S.lkClaw); });
   document.querySelectorAll('[data-psum]').forEach(o=>o.textContent = `パッシブの合計：みのまもり +${S.mmSkill}`);
   const direct = S.defMode==='direct';
@@ -2985,7 +3217,7 @@ function update(){
   const curSet = setOf(S.armorSet);
   PICKS.forEach((k,i)=>document.querySelectorAll(`[data-wrap="${k}"]`).forEach(w=>w.classList.toggle('hide', direct || !curSet || curSet[4][i]>0)));
   const dc = defCalc();
-  document.querySelectorAll('[data-defout]').forEach(o=>o.innerHTML = `最終守備力 ${fmt(dc.final)}${!direct && num('scala')?'（スカラ込み）':''}<small>物理わざのダメージ計算に使う値</small>`);
+  document.querySelectorAll('[data-defout]').forEach(o=>o.innerHTML = `最終守備力 <b class="outnum">${fmt(dc.final)}</b>${!direct && num('scala')?'（スカラ込み）':''}<small>物理わざのダメージ計算に使う値</small>`);
   const rs = MOVES.map(compute);
   rs.forEach(r=>{
     const total = r.per*r.hits;
@@ -3057,6 +3289,8 @@ function onEdit(e){
   if (!k) return;
   S[k] = el.type==='checkbox' ? el.checked : el.value;
   syncKey(k, el);
+  // 宝珠「禁断のちからアップ」：与ダメージ（その人のちから +1/Lv）と被ダメージ（その職業タブのみのまもり −5/Lv）を同じLvにそろえる
+  if (k==='akKindan' || k==='kindan') kindanLink(k);
   if (k==='job' && jobOf(S.job)){ S.mmBase = jobOf(S.job)[3]; syncKey('mmBase', el); }
   if (k==='armorSet' && setOf(S.armorSet)){ const a = setOf(S.armorSet);
     ARMOR_PARTS.forEach((pk,i)=>{ S['eqp_'+i] = a[4][i] ? a[0] : 'none'; syncKey('eqp_'+i, el); S[pk] = setVals(a)[i]; syncKey(pk, el); }); }
@@ -3176,7 +3410,7 @@ const MEMBERS = [
   {id:'ranger', name:'レンジャー',  col:'--other',  job:'ranger',  wep:['ツメ','弓'], shield:['small'], armor:['ranger']},
 ];
 const isEqKey = k => /^(eqp_|eqd_|acc_|al_|den_|pick\d|ak[A-Z]|akp_)/.test(k)
-  || [...ARMOR_PARTS,'armorSet','eqShield','shieldSel','shieldFlat','wepSel','heartLv','seiMu','seiKi','lkHits','lkSucc','lkWB','lkW0','lkW1','lkW2','lkClaw','eqAcc','renkin'].includes(k);
+  || [...ARMOR_PARTS,'armorSet','eqShield','shieldSel','shieldFlat','wepSel','wepBow','wepWhip','heartLv','seiMu','seiKi','lkHits','lkSucc','lkWB','lkW0','lkW1','lkW2','lkClaw','eqAcc','renkin'].includes(k);
 const EQ_STATE = Object.keys(CTRL).filter(isEqKey);
 const PROFILE_VALS = Object.fromEntries(['def', ...MEMBERS.map(m=>m.id)].map(id=>[id, Object.fromEntries(EQ_STATE.map(k=>[k, CTRL[k].def]))]));
 let curMember = MEMBERS[0].id;
@@ -3185,20 +3419,30 @@ let curMember = MEMBERS[0].id;
 //   ・職業を選ぶと、与ダメージの同じ職業の人の装備をそのまま使う（まもの使いは 1・2 のどちらか）
 //   ・その他は絞り込みなしで、装備は PROFILE_VALS.def（与ダメージには引き継がない）
 //   ・JOB_KEYS（職業・レベル、宝珠、耐性、スキル、料理）は、タブごとに持つ。今のタブの分は S に入っている
+// 与ダメージと同じく、まもの使いは1と2でタブを分ける（タブのidは人のid）
 const JOB_TABS = [
-  {id:'mamono',  name:'まもの使い', col:'--phys'},
-  {id:'mahosen', name:'魔法戦士',   col:'--spell'},
-  {id:'ranger',  name:'レンジャー', col:'--other'},
-  {id:'other',   name:'その他',     col:'--mdef'},
+  {id:'mamo1',   name:'まもの使い1', col:'--phys',   job:'mamono'},
+  {id:'mamo2',   name:'まもの使い2', col:'--breath', job:'mamono'},
+  {id:'mahosen', name:'魔法戦士',   col:'--spell',  job:'mahosen'},
+  {id:'ranger',  name:'レンジャー', col:'--other',  job:'ranger'},
+  {id:'other',   name:'その他',     col:'--mdef',   job:'other'},
 ];
+const tabJob = t => (JOB_TABS.find(x=>x.id===t)||{job:'other'}).job;
 const memberOf = id => MEMBERS.find(m=>m.id===id);
-const tabOfWho = id => (memberOf(id)||{job:'other'}).job;
+const tabOfWho = id => memberOf(id) ? id : 'other';
 // 宝珠（kind:'lv'）・カテゴリーごとの耐性・スキル。パッシブ、たね、木は全職業で効くのでタブ共通
 const JEWEL_KEYS = Object.keys(CTRL).filter(k=>CTRL[k].kind==='lv');
 const JOB_KEYS = ['job', 'mmBase', ...JEWEL_KEYS, ...Object.keys(CTRL).filter(k=>k.startsWith('r_')), 'skHigh', 'skill180', 'otherFlat', 'foodSel', 'foodStar'];
-const jobInit = t => { const j = jobOf(t), v = Object.fromEntries(JOB_KEYS.map(k=>[k, CTRL[k].def]));
+const jobInit = t => { const j = jobOf(tabJob(t)), v = Object.fromEntries(JOB_KEYS.map(k=>[k, CTRL[k].def]));
   return j ? {...v, job:j[0], mmBase:j[3]} : v; };
 const jobNow = () => Object.fromEntries(JOB_KEYS.map(k=>[k, S[k]]));
+function kindanLink(k){
+  if (k==='akKindan'){ const m = memberOf(curProfile); if (!m) return; const v = String(-5 * (+S.akKindan||0));
+    if (tabOfWho(defWho)===m.id){ S.kindan = v; syncKey('kindan'); } else if (JOB_VALS[m.id]) JOB_VALS[m.id].kindan = v;
+    return; }
+  const m = memberOf(defWho); if (!m) return; const v = String(Math.round(-(+S.kindan||0)/5));
+  if (m.id===curProfile){ S.akKindan = v; syncKey('akKindan'); } else if (PROFILE_VALS[m.id]) PROFILE_VALS[m.id].akKindan = v;
+}
 // 保存にあるそのタブの値。職業ごとに分ける前の保存は、共通だった値を全部のタブに写す
 //   そのとき宝珠の0は、前の初期値のままとみなして新しい初期値にする
 function jobLoad(t, saved, shared){
@@ -3215,7 +3459,7 @@ function jobLoad(t, saved, shared){
 const JOB_VALS = Object.fromEntries(JOB_TABS.map(t=>[t.id, jobInit(t.id)]));
 let defWho = 'def', lastMamo = MEMBERS[0].id;
 function putJobOpts(){
-  const t = tabOfWho(defWho), L = CTRL.job.opts.filter(([v])=>t==='other' || v===t || v==='manual');
+  const t = tabJob(tabOfWho(defWho)), L = CTRL.job.opts.filter(([v])=>t==='other' || v===t || v==='manual');
   document.querySelectorAll('[data-key="job"]').forEach(e=>{ e.innerHTML = L.map(o=>opt(o[0],o[1])).join(''); });
   JOB_KEYS.forEach(k=>syncKey(k));
 }
@@ -3224,7 +3468,7 @@ function setDefWho(id){
   if (ae && ae.dataset && ae.dataset.key) ae.blur();   // 入力中の値は、切り替える前の職業に入れる
   JOB_VALS[tabOfWho(defWho)] = jobNow();
   defWho = id;
-  if (tabOfWho(id)==='mamono') lastMamo = id;
+  if ((memberOf(id)||{}).job==='mamono') lastMamo = id;
   Object.assign(S, JOB_VALS[tabOfWho(id)]);
   putJobOpts();
 }
@@ -3299,10 +3543,28 @@ function capture(){
   return linked ? mergeDef(linked.from, linked.base, now) : now;
 }
 const equipBox = document.querySelector('.equip').closest('.sbox');
+// ほかの職業のアクセサリー（本体・合成・伝承・こころのLv・ハルファスの組み合わせ）を、今の職業に写す
+const ACC_COPY_KEYS = () => EQ_STATE.filter(k=>k==='heartLv' || ACC_ROWS.some(sl=>k==='acc_'+sl || k==='eqd_'+sl || k.startsWith(`al_${sl}_`) || k.startsWith(`den_${sl}_`)));
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-acccopybtn]'); if (!b) return;
+  const sel = b.parentElement.querySelector('[data-acccopy]'), src = memberOf(sel.value), cur = memberOf(curProfile);
+  if (!src || !PROFILE_VALS[src.id] || src.id===curProfile) return;
+  if (!confirm(`${src.name}のアクセサリーを${cur ? cur.name : 'この職業'}に写します。今のアクセサリーは上書きされます。よいですか？`)) return;
+  const from = PROFILE_VALS[src.id];
+  ACC_COPY_KEYS().forEach(k=>{ if (k in from) S[k] = from[k]; });
+  ACC_COPY_KEYS().forEach(k=>syncKey(k));
+  update(); update(); });
 
 function setEquipOpts(m){
   const put = (k, html) => document.querySelectorAll(`[data-key="${k}"]`).forEach(e=>{ e.innerHTML = html; });
   put('wepSel', wepOpts(m));
+  { const bow = !inDef && !!m && m.job==='mahosen';
+    put('wepBow', opt('none','なし') + `<optgroup label="弓">${WEAPONS.filter(w=>w[1]==='弓').map(w=>opt(w[0], `Lv${w[3]} ${w[2]}（攻${w[4].atk||0}）`)).join('')}</optgroup>`);
+    document.querySelectorAll('tr[data-eqrow="bow"]').forEach(tr=>{ tr.hidden = !bow; const wr = tr.parentElement.querySelector('tr[data-eqrow="weapon"]'); if (wr && wr.nextElementSibling!==tr) wr.after(tr); }); }
+  document.querySelectorAll('[data-acccopybox]').forEach(b=>b.hidden = inDef);
+  document.querySelectorAll('[data-acccopy]').forEach(sel=>{ sel.innerHTML = MEMBERS.filter(x=>x.id!==curProfile).map(x=>opt(x.id, x.name)).join(''); });
+  { const wh = !inDef && !!m && m.job==='mamono';
+    put('wepWhip', opt('none','なし') + `<optgroup label="ムチ">${WEAPONS.filter(w=>w[1]==='ムチ').map(w=>opt(w[0], `Lv${w[3]} ${w[2]}（攻${w[4].atk||0}・きようさ${w[4].dex||0}・おしゃれさ${w[4].share||0}）`)).join('')}</optgroup>`);
+    document.querySelectorAll('tr[data-eqrow="whip"]').forEach(tr=>{ tr.hidden = !wh; const wr = tr.parentElement.querySelector('tr[data-eqrow="bow"]') || tr.parentElement.querySelector('tr[data-eqrow="weapon"]'); if (wr && wr.nextElementSibling!==tr) wr.after(tr); }); }
   put('shieldSel', shieldOpts(m));
   put('armorSet', armorSetOpts(m));
   for (let i=0;i<5;i++) put('eqp_'+i, armorOpts(i, m));
@@ -3317,7 +3579,7 @@ function loadProfile(){
   linked = null;
   Object.assign(S, from);
   const to = $(inDef ? 'settingsL' : 'memEquip');
-  if (equipBox.parentElement!==to) to.appendChild(equipBox);
+  if (equipBox.parentElement!==to) to.prepend(equipBox);
   setEquipOpts(m);
   EQ_STATE.forEach(k=>syncKey(k));
   dropUnknown(EQ_STATE);
@@ -3332,7 +3594,7 @@ function loadProfile(){
     $('memPanel').style.setProperty('--tc', `var(${m.col})`);
     $('memNote').textContent = eqNote(m);
     $('lkPanel').style.setProperty('--tc', `var(${m.col})`);
-    $('lkWho').textContent = `${m.name}の装備で計算しています（人の切り替えはSTEP 01の設定のタブで）`;
+    $('lkWho').textContent = `${m.name}の装備で計算しています（職業の切り替えはSTEP 01の設定のタブで）`;
   }
   drawJobTabs();
   drawMemTabs();
@@ -3354,9 +3616,9 @@ function drawJobTabs(){
   const t = tabOfWho(defWho), m = memberOf(defWho);
   $('jobTabs').querySelectorAll('[data-job]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.job===t)));
   $('jobPanel').style.setProperty('--tc', `var(${JOB_TABS.find(x=>x.id===t).col})`);
-  $('jobWho').hidden = t!=='mamono';
+  $('jobWho').hidden = true;
   $('jobWho').querySelectorAll('[data-who]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.who===defWho)));
-  $('jobNote').textContent = m ? `${eqNote(m)}　／　装備は与ダメージの「${m.name}」と共通　／　宝珠・耐性・スキル・料理はこの職業専用${t==='mamono' ? '（1・2で共通）' : ''}` : '絞り込みなし　／　与ダメージには引き継ぎません　／　宝珠・耐性・スキル・料理はこのタブ専用';
+  $('jobNote').textContent = m ? `${eqNote(m)}　／　装備は与ダメージの「${m.name}」と共通　／　宝珠・耐性・スキル・料理はこのタブ専用` : '絞り込みなし　／　与ダメージには引き継ぎません　／　宝珠・耐性・スキル・料理はこのタブ専用';
 }
 function pickJob(id){
   keepHeight($('jobPanel'), ()=>{
@@ -3367,7 +3629,7 @@ function pickJob(id){
 }
 $('jobTabs').addEventListener('click', e=>{ const b = e.target.closest('[data-job]'); if (!b || b.dataset.job===tabOfWho(defWho)) return;
   const t = b.dataset.job;
-  pickJob(t==='other' ? 'def' : t==='mamono' ? lastMamo : MEMBERS.find(m=>m.job===t).id); });
+  pickJob(t==='other' ? 'def' : t); });
 $('jobWho').addEventListener('click', e=>{ const b = e.target.closest('[data-who]'); if (b && b.dataset.who!==defWho) pickJob(b.dataset.who); });
 $('memTabs').innerHTML = MEMBERS.map(m=>`<button type="button" class="tab" role="tab" data-mem="${m.id}" aria-selected="false" style="--tc:var(${m.col})">${m.name}<span class="dmg" data-memwep="${m.id}"></span></button>`).join('');
 function drawMemTabs(){
@@ -3457,10 +3719,10 @@ function applySave(raw, first){
   if (!data.res10) S.dogRes = CTRL.dogRes.def;
   if (first && MEMBERS.some(m=>m.id===data.member)) curMember = data.member;
   defWho = memberOf(data.defWho) ? data.defWho : 'def';
-  lastMamo = tabOfWho(data.lastMamo)==='mamono' ? data.lastMamo : MEMBERS[0].id;
+  lastMamo = (memberOf(data.lastMamo)||{}).job==='mamono' ? data.lastMamo : MEMBERS[0].id;
   const jobs = obj(data.jobs);
   // defWho のない保存は職業タブができる前のもの。そのときの職業・みのまもりは「その他」に入れる
-  JOB_TABS.forEach(({id})=>{ JOB_VALS[id] = jobLoad(id, id==='other' && !('defWho' in data) ? {} : obj(jobs[id]), shared); });
+  JOB_TABS.forEach(({id})=>{ JOB_VALS[id] = jobLoad(id, id==='other' && !('defWho' in data) ? {} : obj(jobs[id] || (tabJob(id)==='mamono' ? jobs.mamono : null)), shared); });
   // sk180on のない保存は、スキル180の初期値が「なし」だったころのもの。一度だけ新しい初期値にする
   if (!data.sk180on) JOB_TABS.forEach(({id})=>{ JOB_VALS[id].skill180 = CTRL.skill180.def; });
   Object.assign(S, JOB_VALS[tabOfWho(defWho)]);
@@ -3494,11 +3756,11 @@ function setMenu(open){
 function stickyRefresh(){
   const bar = $('stickySum'); if (!bar) return;
   const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stickytop')) || 52;
-  const panel = [...document.querySelectorAll(`main[data-page="${curPage}"] .panel`)].find(p=>!p.hidden && p.offsetParent && p.querySelector('.stats'));
-  let show = false;
-  if (panel){ const st = panel.querySelector('.stats'), pr = panel.getBoundingClientRect(), sr = st.getBoundingClientRect();
-    show = sr.bottom < top + 4 && pr.bottom > top + 120; }
-  if (!show){ bar.hidden = true; return; }
+  // 数字が上に流れて、まだ設定が画面に残っている枠（ルカニ・特技・わざのうち該当するもの）
+  const panel = [...document.querySelectorAll(`main[data-page="${curPage}"] .panel`)].find(p=>{ if (p.hidden || !p.offsetParent) return false;
+    const st = p.querySelector('.stats'); if (!st) return false;
+    return st.getBoundingClientRect().bottom < top + 4 && p.getBoundingClientRect().bottom > top + 120; });
+  if (!panel){ if (!bar.hidden) bar.hidden = true; return; }
   const h = panel.querySelector('.phead h2'), ty = panel.querySelector('.phead .type');
   const lab = t => t.replace(/\[[\d,]+\]/g, '').replace(/耐えるのに必要な/, '').replace(/ドグドラのHP（約[\d,]+）に対して/, 'HPの割合').replace(/合計ダメージ（最小〜最大・(\d+)回）/, '合計（$1回）').trim();
   const items = [...panel.querySelectorAll('.stats > div')].map(d=>{ const l = d.querySelector('.sub'), b = d.querySelector('.big'); if (!l || !b) return '';
@@ -3507,10 +3769,15 @@ function stickyRefresh(){
   bar.style.setProperty('--tc', getComputedStyle(panel.closest('.panelbox') || panel).getPropertyValue('--tc') || 'var(--accent)');
   const html = `<div class="sn">${ty ? ty.outerHTML : ''}${h ? [...h.childNodes].filter(x=>!(x.nodeType===1 && x.matches('sup'))).map(x=>x.textContent).join('') : ''}</div><div class="si">${items}</div>`;
   if (bar.dataset.html!==html){ bar.innerHTML = html; bar.dataset.html = html; }   // 同じなら書かない（MutationObserver が回り続けないように）
-  bar.dataset.panel = panel.id; bar.hidden = false;
+  // パソコン：文の始まりを中身（タブの箱）の左端にそろえる
+  const box = panel.closest('.panelbox') || panel, pl = innerWidth > 600 ? Math.max(16, Math.round(box.getBoundingClientRect().left)) + 'px' : '';
+  if (bar.style.paddingLeft!==pl) bar.style.paddingLeft = pl;
+  bar.dataset.panel = panel.id; if (bar.hidden) bar.hidden = false;
 }
 addEventListener('scroll', ()=>requestAnimationFrame(stickyRefresh), {passive:true});
 addEventListener('resize', ()=>requestAnimationFrame(stickyRefresh));
+// タブの切り替え・たたむなど（hidden の付け外しは下の監視に入らない）のあとも写しなおす
+document.addEventListener('click', ()=>requestAnimationFrame(()=>requestAnimationFrame(stickyRefresh)));
 // 設定を変えて数字が変わったときも写しなおす
 new MutationObserver(()=>requestAnimationFrame(stickyRefresh)).observe(document.body, {childList:true, subtree:true, characterData:true});
 // まとめを押すと、その特技の数字のところへ戻る
