@@ -133,7 +133,9 @@ textarea{min-height:110px;resize:vertical;line-height:1.7;font-variant-numeric:t
 #out .profit .pt th{padding:6px 8px 6px 0}
 #out .profit .pt td{font-size:17px;padding:6px 0}
 #out .card.profit{padding:8px 12px}
-#payOut .card .v{font-size:15px}.pf tbody th{line-height:1.3}
+#payOut .big{grid-template-columns:repeat(2,minmax(0,1fr))}
+#payOut .card.pay{grid-column:1/-1}
+#payOut .card .v{font-size:17px}.pf tbody th{line-height:1.3}
 #out .big{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .profit .pt th{font-size:12px;padding:1px 0}
 .profit .pt td{font-size:16px;padding:1px 0}
@@ -184,7 +186,14 @@ textarea{min-height:64px;line-height:1.5}
 .formula{margin-top:8px;font-size:12px;padding:6px 10px}
 footer{margin:20px 0 18px}
 .fights{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--sub)}
-.fights input{width:6.5em;flex:none}
+.fights input{width:7.5em;flex:none}
+.fights .fl{white-space:nowrap;color:var(--ink);font-weight:700}
+.fblock{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.fblock .fights{margin-top:0}
+.fblock .hint{margin-top:4px}
+.chk{align-items:flex-start}
+.chk input{margin-top:3px}
+.chk small{display:block;font-size:11.5px;color:var(--sub);line-height:1.45}
 @media (max-width:600px){
   .wrap{padding:0 10px}
   .box{padding:8px 10px}
@@ -215,7 +224,7 @@ footer{margin:20px 0 18px}
     <label class="f"><span>魔因細胞</span><span class="in"><input type="number" id="cellPrice" min="0" step="1" inputmode="numeric"><i class="u">G</i></span><span class="conv" id="cellConv"></span></label>
     <label class="f"><span>魔因細胞のかけら</span><span class="in"><input type="number" id="fragPrice" min="0" step="1" inputmode="numeric"><i class="u">G</i></span><span class="conv" id="fragConv"></span></label>
     <label class="f"><span>輝晶核</span><span class="in"><input type="number" id="corePrice" min="0" step="1" inputmode="numeric"><i class="u">G</i></span><span class="conv" id="coreConv"></span></label>
-    <label class="chk"><input type="checkbox" id="bazaar"> 輝晶核はモーモンバザーで売る（手数料なし。外すと旅人バザーの手取りで計算）</label>
+    <label class="chk"><input type="checkbox" id="bazaar"><span>輝晶核はモーモンバザーで売る<small>手数料なしで計算します。<br>外すと、旅人バザーの手取りで計算します。</small></span></label>
     <div class="bzline"><span>旅人バザーの手取り</span><input type="number" id="bzPrice" min="0" step="1" inputmode="numeric" placeholder="売る値段">G<b id="bzOut"></b><small class="bznote">手数料＝5%＋10G（5%の端数は切り捨てとした仮の計算）</small></div>
   </div>
 
@@ -230,9 +239,12 @@ footer{margin:20px 0 18px}
     <label class="f"><span>結果を「45こ・75こ・核」の順に入力</span>
       <input type="text" id="results" placeholder="例）772" inputmode="numeric" autocomplete="off"></label>
     <p class="hint">「772」と続けて入れると、合計が4の倍数になるように自動で分けます。<br>決まらないときは候補から選んでください。</p>
-    <label class="fights"><span>戦った回数</span><input type="number" id="fights" min="0" step="1" inputmode="numeric" placeholder="自動"><span>回（空なら自動。入れると、合計がこの回数に合う分け方を選びます）</span></label>
+    <div class="fblock">
+      <label class="fights"><span class="fl">戦った回数</span><input type="number" id="fights" min="0" step="1" inputmode="numeric" placeholder="自動"><span>回</span></label>
+      <p class="hint">空のときは、自動で数えます。<br>入れると、合計がこの回数に合う分け方を選びます。</p>
+    </div>
     <ul class="lines" id="lines"></ul>
-    <label class="chk manchk"><input type="checkbox" id="manOn"> 個数を手で入れる（上の自動の分け方の代わりに使います）</label>
+    <label class="chk manchk"><input type="checkbox" id="manOn"><span>個数を手で入れる<small>上の自動の分け方の代わりに使います。</small></span></label>
     <div class="man" id="man" hidden>
       <label class="f"><span>0こ</span><input type="number" id="manZ" min="0" step="1" inputmode="numeric" placeholder="0"></label>
       <label class="f"><span>45こ</span><input type="number" id="manA" min="0" step="1" inputmode="numeric" placeholder="0"></label>
@@ -246,7 +258,7 @@ footer{margin:20px 0 18px}
 
   <h2>核払い</h2>
   <div class="box">
-    <label class="fights"><span>魔因細胞1こ</span><input type="number" id="payPrice" min="0" step="1" inputmode="numeric"><span>Gで計算</span></label>
+    <label class="fights"><span class="fl">魔因細胞1こ</span><input type="number" id="payPrice" min="0" step="1" inputmode="numeric"><span>Gで計算</span></label>
     <div id="payOut"></div>
     <p class="hint">今回1人が使った魔因細胞の代金を、輝晶核と輝晶のかけら（99こ＝核1こ）で払うといくつになるかを出します。<br>核の値段は上の「輝晶核」の値段を使い、かけらの数は四捨五入です。</p>
   </div>
@@ -408,7 +420,7 @@ function corePay(F){
   let n = Math.floor(cost / kp), k = Math.round((cost - n * kp) / per);
   if (k >= 99){ n++; k -= 99; }
   el.innerHTML = `<div class="big">
-    <div class="card"><h3>1人が出した細胞</h3><div class="v">${fmt(cells)}<small>こ</small></div></div>
+    <div class="card"><h3>出した細胞</h3><div class="v">${fmt(cells)}<small>こ</small></div></div>
     <div class="card"><h3>その代金</h3><div class="v">${fmt(cost)}<small>G</small></div></div>
     <div class="card pay"><h3>核払いだと</h3><div class="v"><span>核 ${n}<small>こ</small></span>＋<span>かけら ${k}<small>こ</small></span></div></div>
   </div>`;
