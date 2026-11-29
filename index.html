@@ -608,6 +608,21 @@ body{padding-left:var(--railw)}
 @media (max-width:600px){
   :root{--railw:0px}
   .topbar{margin-bottom:40px}
+  /* 上のバー：タイトルを縮めて、STEPのボタンが右にはみ出さないように */
+  .topbar{gap:6px;padding:0 6px}
+  .toptitle{flex:1 1 auto;min-width:0;overflow:hidden;font-size:11px}
+  .toptitle b{margin-left:4px;font-size:14px}
+  /* 枠の内側の余白を減らして、幅をいっぱいに使う */
+  .panelbox{padding:10px 8px}
+  .sbox{padding:8px 8px}
+  #settingsLk>.sbox{padding:10px 8px}
+  #settingsLk .cols{grid-template-columns:minmax(0,1fr)}
+  #settingsLk .cols>*{grid-column:1/-1}
+  .lkwtbl,.lkside table{width:100%}
+  .alrow select{min-width:0}
+  /* 文は語の途中で折り返さず、読点・かっこ・空白などの区切りで折り返す（入りきらない長い語だけは途中で折る） */
+  main :is(th,h2,h3,h4,h5,h6,.field,.tab,button,.chip,.totcard h4,.puph,.bdgh,.statlist li span,.totlist li span,.lkside td),.stickysum{word-break:keep-all;overflow-wrap:anywhere}
+  .lkside th,.lkside td:nth-child(-n+2){white-space:nowrap}
   html{scroll-padding-top:96px}
   .bufflist{grid-template-columns:1fr 1fr;gap:5px}
   .bufflist .bdg{padding:3px 6px 3px 3px;gap:5px}
@@ -2461,8 +2476,8 @@ function equipHTML(){
     else { sel = bareSel('acc_'+slot, accOpts(slot)); dk = 'eqd_'+slot;
       if (slot==='heart') sel = `<div class="heartsel">${sel}${bareSel('heartLv', HEART_LVS.map(o=>opt(o[0],o[1])).join(''))}</div>`; }
     return `<tr data-eqrow="${slot}" class="k-${kind}"><th>${nm.replace('のこころ', 'の<span class="nb">こころ</span>')}</th><td class="eqsel">${sel}<div class="eqfx" data-eqfx="${slot}"></div>${kind==='acc'?`<div class="nodefnote" data-nodef="${slot}" hidden>守備力がつくアクセはありません</div>`:''}</td><td class="eqdef"><input type="number" data-key="${dk}" min="0"><span class="eqatk" data-eqatk="${slot}">—</span></td><td class="eqal">${alCell(slot)}</td></tr>`;
-  }).join('') + `<tr data-eqrow="bow" class="k-bow" hidden><th>弓<small class="nb">（持ち替え）</small></th><td class="eqsel">${bareSel('wepBow', opt('none','なし'))}<div class="eqfx">弓の特技はこの弓で計算します（右手に弓を持っているときはそちら）</div></td><td class="eqdef"></td><td class="eqal">${alCell('bow')}</td></tr>`
-    + `<tr data-eqrow="whip" class="k-whip" hidden><th>ムチ<small class="nb">（持ち替え）</small></th><td class="eqsel">${bareSel('wepWhip', opt('none','なし'))}<div class="eqfx">パペットマン召喚はこのムチを持ったときのきようさ・おしゃれさで計算します</div></td><td class="eqdef"></td><td class="eqal">${alCell('whip')}</td></tr>`;
+  }).join('') + `<tr data-eqrow="bow" class="k-bow" hidden><th>弓<small class="nb">持ち替え</small></th><td class="eqsel">${bareSel('wepBow', opt('none','なし'))}<div class="eqfx">弓の特技は<span class="nw">この弓で計算します</span><span class="nw">（右手に弓を持っているときはそちら）</span></div></td><td class="eqdef"></td><td class="eqal">${alCell('bow')}</td></tr>`
+    + `<tr data-eqrow="whip" class="k-whip" hidden><th>ムチ<small class="nb">持ち替え</small></th><td class="eqsel">${bareSel('wepWhip', opt('none','なし'))}<div class="eqfx">パペットマン召喚は、<span class="nw">このムチを持ったときの</span><span class="nw">きようさ・おしゃれさ</span>で計算します</div></td><td class="eqdef"></td><td class="eqal">${alCell('whip')}</td></tr>`;
   return head + `<div class="eqwrap"><table class="eqtbl"><thead><tr><th>部位</th><th>装備</th><th><span class="ondef" title="装備そのものの守備力。スカラ・スクルトの倍率がかかります（錬金・合成の守備力にはかかりません）">基礎守備<br><small style="font-weight:normal">スカラ対象</small></span><span class="onatk" title="装備そのものの攻撃力（武器はできのよさ★★★込み）。装備を選ぶと自動で入ります">基礎攻撃<br><small style="font-weight:normal">自動</small></span></th><th>錬金効果・合成効果</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
