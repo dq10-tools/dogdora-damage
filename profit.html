@@ -208,7 +208,7 @@ footer{margin:20px 0 18px}
 </nav>
 <main class="wrap">
   <h1>ドグドラ利益計算</h1>
-  <p class="lead">4人で魔因細胞を持ち寄ったときの利益を計算します。入力は自動保存されます。</p>
+  <p class="lead">4人で魔因細胞を持ち寄ったときの利益を計算します。<br>入力は自動保存されます。</p>
 
   <h2>値段（G）</h2>
   <div class="box prices">
@@ -222,14 +222,14 @@ footer{margin:20px 0 18px}
   <h2>1戦ごとの利益（1人あたり）</h2>
   <div class="box">
     <div id="perFight"></div>
-    <p class="hint">1人が細胞30こを出し、4人で4戦するので、細胞代は1戦あたり30こ÷4。魔因細胞のかけらは20こ＝細胞1こ、輝晶のかけらは99こ＝核1こで換算。期待値は、45こ・75こが各45%、核が10%として計算。</p>
+    <p class="hint">1人が細胞30こを出し、4人で4戦するので、細胞代は1戦あたり30こ÷4。<br>魔因細胞のかけらは20こ＝細胞1こ、輝晶のかけらは99こ＝核1こで換算。<br>期待値は、45こ・75こが各45%、核が10%として計算。</p>
   </div>
 
   <h2>持ち寄り結果</h2>
   <div class="box">
     <label class="f"><span>結果を「45こ・75こ・核」の順に入力</span>
       <input type="text" id="results" placeholder="例）772" inputmode="numeric" autocomplete="off"></label>
-    <p class="hint">「772」と続けて入れると、合計が4の倍数になるように自動で分けます。決まらないときは候補から選んでください。</p>
+    <p class="hint">「772」と続けて入れると、合計が4の倍数になるように自動で分けます。<br>決まらないときは候補から選んでください。</p>
     <label class="fights"><span>戦った回数</span><input type="number" id="fights" min="0" step="1" inputmode="numeric" placeholder="自動"><span>回（空なら自動。入れると、合計がこの回数に合う分け方を選びます）</span></label>
     <ul class="lines" id="lines"></ul>
     <label class="chk manchk"><input type="checkbox" id="manOn"> 個数を手で入れる（上の自動の分け方の代わりに使います）</label>
@@ -248,7 +248,7 @@ footer{margin:20px 0 18px}
   <div class="box">
     <label class="fights"><span>魔因細胞1こ</span><input type="number" id="payPrice" min="0" step="1" inputmode="numeric"><span>Gで計算</span></label>
     <div id="payOut"></div>
-    <p class="hint">今回1人が使った魔因細胞の代金を、輝晶核と輝晶のかけら（99こ＝核1こ）で払うといくつになるかを出します。核の値段は上の「輝晶核」の値段を使い、かけらの数は四捨五入です。</p>
+    <p class="hint">今回1人が使った魔因細胞の代金を、輝晶核と輝晶のかけら（99こ＝核1こ）で払うといくつになるかを出します。<br>核の値段は上の「輝晶核」の値段を使い、かけらの数は四捨五入です。</p>
   </div>
 </main>
 <footer class="wrap">ドラゴンクエストⅩの非公式ツールです。ゲームの会社とは関係ありません。</footer>
