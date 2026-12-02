@@ -1717,6 +1717,7 @@ const WEP_STAR_ATK = {'ツメ':5, '弓':9, '片手剣':8};
 // 極意（％）は与ダメージ補正の枠（系統特攻・全ての攻撃ダメージと足し算）。真髄はテンション時の固定ダメージ
 const GOKUI = [
   ['akGk_beast',  'ビーストファングの極意', '光', 3, '%', ['mamono']],
+  ['akGk_gokuryu', '極竜打ちの極意', '闇', 4, '%', ['mamono']],
   ['akGk_liger',  'ライガークラッシュの極意', '闇', 1, '%', ['mamono','ranger']],
   ['akGk_ligerS', 'ライガークラッシュの真髄', '闇', 50, '', ['mamono','ranger'], 'テンション時・1撃目だけ＋'],   // 固定ダメージは5連撃の1撃目だけ（テンションが乗るのは初段。ユーザー確認）
   ['akGk_god',    'ゴッドスマッシュの極意', '闇', 2, '%', ['mamono','ranger']],   // まもの使いも付けられる（ユーザー確認）
@@ -1769,6 +1770,7 @@ const CTRL = {
   akChaTree:{label:'女神の木（おしゃれさ）のLv', kind:'sel', def:String(MEGAMI[MEGAMI.length-1]), opts:MEGAMI.map((v,i)=>[String(v), i ? `Lv${i+1}（+${v}）${i===MEGAMI.length-1?' 最大':''}` : 'Lv1（+0）'])},
   akJwCha:LVSEL('宝珠「戦場のヴィーナス」（みりょく＋）', 3),
   akChaEq:{label:'その他のおしゃれさ（手入力）', kind:'num', def:0},
+  akBeastW:{label:'使う武器', kind:'sel', def:'main', opts:[['main','右手の武器（ツメ）'],['whip','ムチ（持ち替え）']]},
   akKishoW:{label:'ムチの輝晶効果', kind:'sel', def:'0', opts:KISHO_ATK.map((v,l)=>[String(l), l ? `Lv${l}（攻+${v}）` : 'なし']) },
   akKishoB:{label:'弓の輝晶効果', kind:'sel', def:'0', opts:KISHO_ATK.map((v,l)=>[String(l), l ? `Lv${l}（攻+${v}）` : 'なし']) },
   akBushin:LVSEL('宝珠「武神の豪腕」（ちから＋）', 1),
@@ -2205,6 +2207,7 @@ const REFS = [
   ['dicClaw','ルカニ','DQ10大辞典 第二版','【ツメスキル】','D%E3%80%90%E3%83%84%E3%83%A1%E3%82%B9%E3%82%AD%E3%83%AB%E3%80%91','レンジャーのツメスキル110「攻撃時25%でルカニ」・ツメの装備時こうげき力（レンジャー+70・まもの使い+20）'],
   ['dicLiger','ルカニ','DQ10大辞典 第二版','【ライガークラッシュ】','D%E3%80%90%E3%83%A9%E3%82%A4%E3%82%AC%E3%83%BC%E3%82%AF%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%80%91','ツメスキルの特技（武器スキル）'],
   ['dicBeast','ルカニ','DQ10大辞典 第二版','【ビーストファング】','D%E3%80%90%E3%83%93%E3%83%BC%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%83%B3%E3%82%B0%E3%80%91','職業スキルの特技（攻撃時の状態異常は判定なし）'],
+  ['dicGokuryu','与ダメージ計算','DQ10大辞典 第二版','【極竜打ち】','D%E3%80%90%E6%A5%B5%E7%AB%9C%E6%89%93%E3%81%A1%E3%80%91','通常攻撃（1撃目）の1.8倍×3回・極意+4%/Lv'],
   ['kyoBeast','与ダメージ計算','ドラクエ10極限攻略データベース','ビーストファング','https://xn--10-yg4a1a3kyh.jp/dq10_tokugi200_33.html','通常攻撃の1.9倍×4回'],
   ['kyoLiger','与ダメージ計算','ドラクエ10極限攻略データベース','ツメスキル','https://xn--10-yg4a1a3kyh.jp/dq10_skill10.html','ライガークラッシュ 通常攻撃の2.5倍×5回'],
   ['kyoGod','与ダメージ計算','ドラクエ10極限攻略データベース','ゴッドスマッシュ','https://xn--10-yg4a1a3kyh.jp/dq10_tokugi200_09.html','（攻撃力−300）×2＋800（±15）・光属性・攻撃力300〜1000'],
@@ -2786,6 +2789,7 @@ function brk(str){
 const AK_MOVES = [
   {id:'normal', name:'通常攻撃', mult:1, hits:1, jobs:['mamono','ranger','mahosen'], spec:'こうげき', cap:1999, cite:'kyoDmgCalc,kyo81,dicCap'},
   {id:'beast', name:'ビーストファング', mult:1.9, hits:4, wep:['ツメ'], jobs:['mamono'], gk:'akGk_beast', spec:'通常攻撃の1.9倍×4回・単体・武器の属性', cite:'kyoBeast'},
+  {id:'gokuryu', name:'極竜打ち', mult:1.8, hits:3, wep:['ムチ'], whip:true, jobs:['mamono'], gk:'akGk_gokuryu', spec:'通常攻撃（1撃目）の1.8倍×3回・単体・武器の属性。補助効果を打ち消す', cite:'dicGokuryu'},
   {id:'liger', name:'ライガークラッシュ', mult:2.5, hits:5, wep:['ツメ'], jobs:['mamono','ranger'], gk:'akGk_liger', sz:'akGk_ligerS', spec:'通常攻撃の2.5倍×5回・単体・武器の属性', cite:'kyoLiger,dicLiger'},
   {id:'god', name:'ゴッドスマッシュ', kind:'god', hits:1, elem:'光', wep:['ツメ'], jobs:['mamono','ranger'], gk:'akGk_god', spec:'（攻撃力−300）×2＋800（±15）・光属性・守備力無視（攻撃力300〜1000で変わる）', cite:'kyoGod'},
   {id:'summer', name:'サマーソルトクロー', mult:3.5, hits:1, wep:['ツメ'], jobs:['ranger'], gk:'akGk_summer', spec:'通常攻撃の3.5倍・単体・武器の属性。当てると20秒間 被ダメージ上昇（+50%）', cite:'kyoRanger,kyoJob8'},
@@ -2826,7 +2830,9 @@ const akOn = (g, v) => { if (AK_X){ const val = g in AK_X.ov ? AK_X.ov[g] : g in
     return g==='akBWar' ? (val==='auto' ? memJob()==='mamono' : val==='1') : String(val)===v; }
   const o = AK_M ? akOv(AK_M) : {}; if (!(g in o)) return akG(g, v); return g==='akBWar' ? o[g]==='1' : o[g]===v; };
 const akOnFor = (id, g, v) => { const p = AK_M; AK_M = id; try { return akOn(g, v); } finally { AK_M = p; } };
-const akMoveOk0 = m => { if (m.heart) return S.acc_heart2===m.heart || S.acc_heart===m.heart; const w = wepOf(S.wepSel); return !m.wep || !!(w && m.wep.includes(w[1])); };
+const usesWhip = m => !!m.whip || (m.id==='beast' && S.akBeastW==='whip');
+const akNeedW = m => m.id==='beast' ? (usesWhip(m) ? ['ムチ'] : ['ツメ']) : m.wep;
+const akMoveOk0 = m => { if (m.heart) return S.acc_heart2===m.heart || S.acc_heart===m.heart; const w = wepOf(usesWhip(m) ? S.wepWhip : S.wepSel), nw = akNeedW(m); return !nw || !!(w && nw.includes(w[1])); };
 let TS_BOW = false;   // 4人の合計で、魔法戦士が弓の特技を使っているとき（武器を選ばない特技も弓で）
 function akWep(m, fn){
   if (!m || memJob()!=='mahosen' || m.hissatsu) return fn();
@@ -2873,7 +2879,7 @@ function akElem(m){
   if (akOn('akBDark','1') && !m.summon) return one('土');
   return null;
 }
-function akCompute(m, noTen){ const p = AK_M; AK_M = m.id; try { return akWep(m, ()=>m.whip ? whipSwap(()=>akCompute0(m, noTen)) : akCompute0(m, noTen)); } finally { AK_M = p; } }
+function akCompute(m, noTen){ const p = AK_M; AK_M = m.id; try { return akWep(m, ()=>usesWhip(m) ? whipSwap(()=>akCompute0(m, noTen)) : akCompute0(m, noTen)); } finally { AK_M = p; } }
 function akCompute0(m, noTen){
   const A = akAtkNow(), D = akDefNow(), normal = m.id==='normal', skill = !normal, w = wepOf(S.wepSel);
   let ci = 0;
@@ -2973,7 +2979,7 @@ function akResHTML(r){
 function akGroups(m){
   const g = [];
   // 武器と輝晶効果（STEP 01の装備と連動）。必殺技は攻撃力を使わないので輝晶効果は出さない
-  g.push(m.whip ? ['ムチ（持ち替え）', ['wepWhip']] : ['武器', m.hissatsu ? ['wepSel'] : ['wepSel','akKisho']]);
+  g.push(m.id==='beast' ? ['武器', ['akBeastW','wepSel','akKisho','wepWhip','akKishoW']] : m.whip ? ['ムチ（持ち替え）', m.hissatsu ? ['wepWhip'] : ['wepWhip','akKishoW']] : ['武器', m.hissatsu ? ['wepSel'] : ['wepSel','akKisho']]);
   if (m.wep && m.wep.includes('弓') && m.jobs.includes('mahosen')) g.push(['弓（魔法戦士の持ち替え）', ['wepBow','akKishoB']]);
   if (m.gk) g.push(['宝珠', [m.gk, ...(m.sz ? [m.sz] : [])]]);
   // 180・200スキルの「○○の強化」（DQ10大辞典の各スキルライン）。極意と同じく与ダメージ補正に足す（仮定）。攻撃力+10などの選択肢とは同時に取れない
@@ -3076,7 +3082,7 @@ function tsUpdate(){
   // 1. 使う特技（チェックでオン／オフ）
   $('tsMoves').innerHTML = MEMBERS.map(mem=>{ const w = akAs(mem.id, ()=>wepOf(S.wepSel));
     const grp = (TS_LAYOUT[mem.job] || []).map(([gn, L])=>`<div class="tsg">${gn ? `<div class="tsgh">${gn}</div>` : ''}${L.map(mv=>tsRun(mem, mv, (m, ok, st)=>{ const on = tsIsOn(mem.id, mv), key = mem.id+':'+mv;
-        return `<div class="tsl${on ? ' on' : ''}"><label><input type="checkbox" data-tson="${key}"${on ? ' checked' : ''}><span>${m.name}</span></label>${on ? tenSel(key, m, st) : ''}${on && !ok ? `<small class="tsng">${m.wep.join('・')}を装備していないので数えません</small>` : ''}</div>`; })).join('')}</div>`).join('');
+        return `<div class="tsl${on ? ' on' : ''}"><label><input type="checkbox" data-tson="${key}"${on ? ' checked' : ''}><span>${m.name}</span></label>${on ? tenSel(key, m, st) : ''}${on && !ok ? `<small class="tsng">${akNeedW(m).join('・')}を装備していないので数えません</small>` : ''}</div>`; })).join('')}</div>`).join('');
     const wb = mem.job==='mahosen' ? akAs(mem.id, ()=>wepOf(S.wepBow)) : null;
     return `<div class="tsm" style="--mc:var(${mem.col})"><b>${mem.name}<small>${w ? w[2] : '武器未選択'}${wb ? `・${wb[2]}` : ''}</small></b><div class="tsgs">${grp}</div></div>`; }).join('');
   // 2. 全員にかかるバフ・デバフ
@@ -3095,7 +3101,7 @@ function tsUpdate(){
     const rr = tsMvs(mem).filter(mv=>tsIsOn(mem.id, mv)).map(mv=>tsRun(mem, mv, (m, ok, st)=>{
       const tn = st.ten && st.ten!=='0' && !m.noTen ? `<small class="tsten">テンション${st.ten}</small>` : '';
       const who = `<td class="mvn">${m.name}${tn}</td>`;
-      if (!ok) return `<tr>${who}<td colspan="3" class="sub">${m.wep.join('・')}を装備していないので数えません</td></tr>`;
+      if (!ok) return `<tr>${who}<td colspan="3" class="sub">${akNeedW(m).join('・')}を装備していないので数えません</td></tr>`;
       const r = akCompute(m), ov = tsOvOf(st, mv);
       slo += r.lo.total; shi += r.total; sav += r.av.total; cnt++;
       const icons = BUFFS.filter(b=>akRel(m.id, b)).map(b=>buffBadge(b, akOn(b.grp, b.val), 'x', b.grp in ov).replace('data-akm="x"', `data-ts="${mem.id}:${mv}"`)).join('');
@@ -3128,7 +3134,7 @@ function akUpdate(){
   AK_MOVES.forEach(m=>{
     const tab = $('akTabs').querySelector(`[data-aktab="${m.id}"]`), show = ms.includes(m);
     tab.hidden = !show; if (!show) return;
-    if (!akMoveOk(m)){ $('res_ak_'+m.id).innerHTML = m.heart ? `<div class="aknone">パペットマンのこころを装備しているときに使えます。STEP 01の「装備」のまもののこころで選んでください</div>` : `<div class="aknone">${m.wep.join('・')}を装備しているときの特技です（今の武器：${w ? w[1] : 'なし'}）。STEP 01の「装備」で武器を選んでください</div>`; $('akdmg_'+m.id).textContent = '—'; return; }
+    if (!akMoveOk(m)){ $('res_ak_'+m.id).innerHTML = m.heart ? `<div class="aknone">パペットマンのこころを装備しているときに使えます。STEP 01の「装備」のまもののこころで選んでください</div>` : `<div class="aknone">${akNeedW(m).join('・')}を装備しているときの特技です（今の${usesWhip(m) ? 'ムチ' : '武器'}：${(usesWhip(m) ? wepOf(S.wepWhip) : w) ? (usesWhip(m) ? wepOf(S.wepWhip) : w)[1] : 'なし'}）。STEP 01の「装備」で武器を選んでください</div>`; $('akdmg_'+m.id).textContent = '—'; return; }
     const r = akCompute(m); rs.push(r);
     $('res_ak_'+m.id).innerHTML = akResHTML(r);
     $('akdmg_'+m.id).textContent = fmt(r.total) + (r.hits>1 && r.h1===r.hn ? `（${fmt(r.hn)}×${r.hits}）` : '');
@@ -3215,6 +3221,7 @@ function update(){
     document.querySelectorAll('[data-key="akKishoB"]').forEach(sel=>{ [...sel.options].forEach((o,l)=>{ o.textContent = l ? `Lv${l}（攻+${KISHO_ATK[l]+add}）` : 'なし'; }); sel.value = S.akKishoB||'0'; sel.disabled = !b; });
     const mh = memJob()==='mahosen'; ['wepBow','akKishoB'].forEach(k=>document.querySelectorAll(`[data-wrap="${k}"]`).forEach(w=>w.classList.toggle('hide', !mh)));
     document.querySelectorAll('[data-wrap="wepBow"]').forEach(w=>{ const g = w.closest('.grp'); if (g) g.classList.toggle('hide', !mh); }); }
+  { const pb = $('akpanel_beast'), wh = S.akBeastW==='whip'; if (pb) [['wepSel',wh],['akKisho',wh],['wepWhip',!wh],['akKishoW',!wh]].forEach(([k,h])=>pb.querySelectorAll(`[data-wrap="${k}"]`).forEach(e=>e.classList.toggle('hide', h))); }
   { const j = memJob(); GOKUI.forEach(g=>document.querySelectorAll(`[data-wrap="${g[0]}"]`).forEach(w=>w.classList.toggle('hide', !!j && !g[5].includes(j)))); }
   document.querySelectorAll('[data-atksum]').forEach(o=>{ const a = atkFlat(), f = L => L.length ? `+${L.reduce((x,y)=>x+y[1],0)}（${L.map(([n,v])=>n+' '+v).join('・')}）` : '+0';
     o.innerHTML = `特技のダメージ ${f(a.skill)}<br>呪文のダメージ ${f(a.spell)}`; });
